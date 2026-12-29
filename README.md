@@ -26,7 +26,7 @@ Grazie a loro: l'interfaccia e gran parte del codice sono i loro. Questa è una 
 ## Compilare
 
 Servono JDK 17 e Android SDK 36: `./gradlew assembleDebug`. Test: `./gradlew testDebugUnitTest`; con `ORTIX_SYNCTHING=1` si aggiunge la prova con due Syncthing veri.
-Scelte e limiti sono in docs/progetto.md.
+
 
 ## Licenza
 
