@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.text.InputType
 import android.view.LayoutInflater
 import android.widget.Toast
@@ -21,16 +22,19 @@ import com.omgodse.notally.databinding.BannerBinding
 import com.omgodse.notally.databinding.DialogKeyBinding
 import com.omgodse.notally.databinding.SectionFolderAdvancedBinding
 import com.omgodse.notally.databinding.SectionFolderBinding
+import it.ortix.centro.CentroOrtix
 import it.ortix.note.Repo
 import it.ortix.note.Status
 import it.ortix.note.sync.Signals
 import it.ortix.note.sync.StClient
 import it.ortix.note.sync.StState
 import it.ortix.note.sync.StView
+import kotlinx.coroutines.Dispatchers
 import it.ortix.note.sync.syncGuide
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Il selettore di Android. Va creato insieme al fragment. */
 class FolderPicker(private val fragment: Fragment) {
@@ -42,12 +46,34 @@ class FolderPicker(private val fragment: Fragment) {
         }
     }
 
+    /** Con Ortix installato la scelta parte dalla sua proposta, `Ortix/Note`; si può cambiare. */
     fun choose() {
+        val context = fragment.requireContext()
+        val centro = CentroOrtix(context)
+        fragment.lifecycleScope.launch {
+            val proposed = withContext(Dispatchers.IO) { centro.stato().takeIf { it.disponibile } }
+            if (fragment.isAdded) ask(centro, proposed)
+        }
+    }
+
+    private fun launch(initial: Uri?) {
+        runCatching { open.launch(initial) }
+            .onFailure { Toast.makeText(fragment.requireContext(), R.string.no_picker, Toast.LENGTH_LONG).show() }
+    }
+
+    private fun ask(centro: CentroOrtix, proposed: CentroOrtix.Stato?) {
+        val initial = proposed?.takeIf { it.assegnata }?.let { centro.scelta(it) }
+            ?.getParcelableExtra<Uri>(DocumentsContract.EXTRA_INITIAL_URI)
         MaterialAlertDialogBuilder(fragment.requireContext())
             .setTitle(R.string.choose_folder)
             .setMessage(R.string.choose_folder_help)
-            .setPositiveButton(R.string.choose) { _, _ -> runCatching { open.launch(null) }.onFailure { Toast.makeText(fragment.requireContext(), R.string.no_picker, Toast.LENGTH_LONG).show() } }
+            .setPositiveButton(R.string.choose) { _, _ -> launch(initial) }
             .setNegativeButton(R.string.cancel, null)
+            .apply {
+                if (proposed != null && !proposed.assegnata) {
+                    setNeutralButton(R.string.move_ask_ortix) { _, _ -> centro.richiediCartella(fragment.requireActivity()) }
+                }
+            }
             .show()
     }
 }
@@ -113,7 +139,9 @@ class FolderSection(private val fragment: Fragment) {
             }
             a.CopyPath.isVisible = s.folder != null && Repo.folderPath != null
             a.Check.isVisible = s.folder != null
+            b.Move.isVisible = s.folder != null && !s.gone
         }
+        b.Move.setOnClickListener { fragment.startActivity(Intent(c, MoveFolder::class.java)) }
         b.OpenOrtix.setOnClickListener { ortixApp(c)?.let { runCatching { fragment.startActivity(it) } } }
         b.OpenApp.setOnClickListener { syncthingApp(c)?.let { runCatching { fragment.startActivity(it) } } }
         a.CopyPath.setOnClickListener {

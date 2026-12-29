@@ -25,6 +25,7 @@
         <package android:name="com.github.catfriend1.syncthingfork" />
         <package android:name="com.github.catfriend1.syncthingandroid" />
         <package android:name="com.nutomic.syncthingandroid" />
+        <package android:name="it.ortix.file" />
     </queries>
 
     <application
@@ -87,6 +88,8 @@
         <activity android:name=".activities.SelectLabels" />
 
         <activity android:name="it.ortix.note.ui.Conflicts" />
+
+        <activity android:name="it.ortix.note.ui.MoveFolder" />
 
         <activity
             android:name=".activities.ConfigureWidget"

@@ -30,6 +30,15 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/Move"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/move_title"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
         style="@style/PreferenceHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

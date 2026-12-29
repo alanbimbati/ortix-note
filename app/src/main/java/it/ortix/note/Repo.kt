@@ -145,14 +145,22 @@ object Repo {
 
     // --- cartella ---
 
-    /** Falso se la cartella non si può usare. */
-    suspend fun choose(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+    val folderTree: Uri? get() = saf?.tree
+    val folderLabel: String? get() = saf?.label
+    /** Modifiche di note già nella cartella che non sono ancora arrivate sul disco. */
+    val unwritten: Boolean get() = index.all().any { it.path != null && it.dirty }
+
+    /**
+     * Falso se la cartella non si può usare. Con [keepWritable] (dopo uno spostamento, se lì ci sono
+     * solo le nostre note) resta com'era la possibilità di scrivere.
+     */
+    suspend fun choose(uri: Uri, keepWritable: Boolean = false): Boolean = withContext(Dispatchers.IO) {
         val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         try {
             app.contentResolver.takePersistableUriPermission(uri, flags)
             val f = SafFolder(app, uri)
             val same = uri == saf?.tree
-            val full = if (same) engine.readOnly else f.hasContent()
+            val full = if (same || keepWritable) engine.readOnly else f.hasContent()
             prefs.edit().putString(FOLDER, uri.toString()).putBoolean(READ_ONLY, full).commit()
             if (!same) engine.use(f, full)
         } catch (_: SecurityException) { return@withContext false } catch (_: FolderGone) { return@withContext false } catch (_: WriteFailed) { return@withContext false }
