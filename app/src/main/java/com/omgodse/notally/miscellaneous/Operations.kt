@@ -30,36 +30,6 @@ object Operations {
 
     const val extraCharSequence = "com.omgodse.notally.extra.charSequence"
 
-    fun getLog(app: Application): File {
-        val folder = File(app.filesDir, "logs")
-        folder.mkdir()
-        return File(folder, "Log.v1.txt")
-    }
-
-    fun log(app: Application, throwable: Throwable) {
-        val file = getLog(app)
-        val output = FileOutputStream(file, true)
-        val writer = PrintWriter(OutputStreamWriter(output, Charsets.UTF_8))
-
-        val formatter = DateFormat.getDateTimeInstance()
-        val time = formatter.format(System.currentTimeMillis())
-
-        writer.println("[Start]")
-        throwable.printStackTrace(writer)
-        writer.println("Version code : " + BuildConfig.VERSION_CODE)
-        writer.println("Version name : " + BuildConfig.VERSION_NAME)
-        writer.println("Model : " + Build.MODEL)
-        writer.println("Device : " + Build.DEVICE)
-        writer.println("Brand : " + Build.BRAND)
-        writer.println("Manufacturer : " + Build.MANUFACTURER)
-        writer.println("Android : " + Build.VERSION.SDK_INT)
-        writer.println("Time : $time")
-        writer.println("[End]")
-
-        writer.close()
-    }
-
-
     fun extractColor(color: Color, context: Context): Int {
         val id = when (color) {
             Color.DEFAULT -> R.color.Default
@@ -98,7 +68,7 @@ object Operations {
 
     fun getBody(list: List<ListItem>) = buildString {
         for (item in list) {
-            val check = if (item.checked) "[✓]" else "[ ]"
+            val check = if (item.checked) "- [x]" else "- [ ]"
             appendLine("$check ${item.body}")
         }
     }

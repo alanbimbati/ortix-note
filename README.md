@@ -1,60 +1,44 @@
-**Users in India** can support the development of Notally and unlock exclusive features with a one-time purchase of [Notally Premium](https://play.google.com/store/apps/details?id=com.omgodse.notally.premium) on the Play Store. I’m working on making Notally Premium available in other countries soon. Thank you for supporting the project!
+# Ortix Note
 
-### Background
-Notally was created because I wanted to make something that was beautiful and at the same time, useful. Notally is lightweight and private, with minimal dependencies. I hope to eventually bring its APK size below 1 MB. Your notes are stored entirely on your device, and Notally doesn't even request the `INTERNET` permission.
+Note veloci e liste della spesa per Android, tutte sul telefono. Ogni nota è un file Markdown leggibile, in una cartella che scegli tu:
+puoi sincronizzarla con [Syncthing](https://syncthing.net) e tenerla dentro un vault di Obsidian. Niente account, cloud o Google Play Services.
 
-### Features
-* Widgets
-* Reminders
-* Auto backup
-* Search within notes
-* Adjustable text size
-* Support for Lollipop devices and up
-* APK size of 1.4 MB (1.8 MB uncompressed)
-* Color, pin and label your notes for quick organisation
-* Complement your notes with pictures (JPG, PNG, WEBP)
-* Export notes as TXT, JSON, HTML or PDF files with formatting
-* Create rich text notes with support for bold, italics, monospace and strikethrough
-* Add clickable links to notes with support for phone numbers, email addresses and web urls
+**Ortix Note è un fork modificato e non ufficiale di Notally. Deriva da [Notally](https://github.com/OmGodse/Notally) 6.2 di OmGodse e [collaboratori](CONTRIBUTORS.md).**
+Grazie a loro: l'interfaccia e gran parte del codice sono i loro. Questa è una versione modificata e indipendente: per i suoi difetti non rivolgerti a loro.
 
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="Get it on Google Play"  height="70"/>](https://play.google.com/store/apps/details?id=com.omgodse.notally)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="70"/>](https://f-droid.org/packages/com.omgodse.notally/)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="70"/>](https://apt.izzysoft.de/packages/com.omgodse.notally)
+## Che cosa fa
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="250"/><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="250"/><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="250"/>
+- Una nota, un file `.md`. Liste con `- [ ]` e `- [x]`; etichette, colore, fissata e date nel frontmatter.
+- Campi e Markdown che non conosce restano identici. Un file che non modifichi non viene riscritto.
+- Se la cartella contiene già dei file, resta in sola lettura finché non modifichi una nota.
+- Rileva le modifiche esterne e unisce le copie `.sync-conflict`. Se due versioni si contraddicono, le tiene entrambe e chiede.
+- Cestino, archivio, ricerca, esportazione in PDF, TXT, MD e HTML.
+- Widget con una nota o una lista da spuntare, widget e tasto rapido per una nuova nota.
+- Dettatura solo se il telefono riconosce la voce senza rete.
+- Stato di Syncthing: riconosce la cartella; con la chiave, facoltativa, dice se è arrivata agli altri dispositivi.
+- Italiano e inglese, tema chiaro e scuro, Android 8 o successivo.
 
-### Hall of fame
+## Permessi
 
-Since I’ve never paid to promote Notally, all of these videos and articles are from people who discovered Notally independently, liked it enough to talk about it, and helped it reach more people.
+- `INTERNET`: solo per parlare con Syncthing su questo stesso telefono (`127.0.0.1`), e solo se inserisci la chiave.
+- `RECORD_AUDIO`: solo per la dettatura, chiesto al primo uso.
 
-#### Videos
+## Compilare
 
-* [Top 20 Android Apps 2021!](https://www.youtube.com/watch?v=bwz13aM0qJk)
-* [De-Googling Any Android Phone! (Google Apps Alternatives)](https://www.youtube.com/watch?v=RQUEgwgV99I)
-* [The BEST Private Notetaking Apps Explained](https://www.youtube.com/watch?v=BJw5tKPP1PY)
+Servono JDK 17 e Android SDK 36: `./gradlew assembleDebug`. Test: `./gradlew testDebugUnitTest`; con `ORTIX_SYNCTHING=1` si aggiunge la prova con due Syncthing veri.
+Scelte e limiti sono in docs/progetto.md.
 
-#### Articles
+## Licenza
 
-* [Notally](https://www.noteapps.ca/notally/)
-* [The 9 Best Simple Note-Taking Apps for Android](https://www.makeuseof.com/simple-note-apps-android/)
-* [This tiny notes app made me write more because it opens instantly](https://www.makeuseof.com/notally-app-made-me-write-more/)
-* [I tried a minimalist notes app with zero buttons and I’m obsessed](https://www.makeuseof.com/minimalist-notes-app-with-zero-buttons/)
-* [This note-taking app is refreshingly boring, and that makes it special](https://www.xda-developers.com/this-note-taking-app-is-refreshingly-boring-and-that-makes-it-special/)
-* [5 new open-source apps worth making room for this weekend](https://www.makeuseof.com/open-source-apps-windows-android/)
-* [I tested 4 minimalist notes apps — and this one actually stuck](https://www.makeuseof.com/minimalist-notes-app-simplenote/)
+[GNU GPL 3.0](LICENSE.md), come Notally. Le modifiche sono di dicembre 2026 e si vedono nella cronologia di git dopo il commit `fed020a`.
 
-### Copycats
-Clones of Notally keep popping up on the Play Store. They are not licensed under GPL3 and usually change a few colors or include ads and trackers. Please [report them](https://support.google.com/googleplay/android-developer/contact/takedown) and [inform me](mailto:omgodseapps@gmail.com) if you find a new one.
+## In English
 
-#### Live
-* https://play.google.com/store/apps/details?id=com.vidigo.aibot.chat
-* https://play.google.com/store/apps/details?id=com.mnodnotallyx.notamndawy
-* https://play.google.com/store/apps/details?id=com.notllex.notallym
-* https://play.google.com/store/apps/details?id=com.senotepad.notally
+Quick notes and shopping lists for Android, stored as readable Markdown files in a folder you choose. Works with Syncthing and inside an Obsidian vault.
+Modified version of [Notally](https://github.com/OmGodse/Notally) by OmGodse and contributors, under the GNU GPL 3.0.
 
-#### Removed
-* https://play.google.com/store/apps/details?id=com.sladjan.notes
-* https://play.google.com/store/apps/details?id=com.sladjan.notespro
+---
 
-### Contributing
-Issues are currently disabled. Please use the pull requests tab only for translations or bug fixes. This project is currently not accepting feature requests.
+## English
+
+Ortix Note is a **modified, unofficial fork of [Notally](https://github.com/OmGodse/Notally) 6.2** by OmGodse and contributors (GPL-3.0). Quick notes and shopping lists kept as Markdown files in a folder you choose, with optional Syncthing status. No account, no cloud. Tested on an emulator only. Do not report its problems to the Notally authors.

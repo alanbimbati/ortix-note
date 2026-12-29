@@ -1,18 +1,16 @@
 package com.omgodse.notally
 
 import android.app.Application
+import it.ortix.note.Repo
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequest
-import androidx.work.WorkManager
 import com.omgodse.notally.preferences.Preferences
 import com.omgodse.notally.preferences.Theme
-import java.util.concurrent.TimeUnit
 
 class NotallyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Repo.start(this)
 
         val preferences = Preferences.getInstance(this)
         preferences.theme.observeForever { theme ->
@@ -23,7 +21,5 @@ class NotallyApplication : Application() {
             }
         }
 
-        val request = PeriodicWorkRequest.Builder(AutoBackupWorker::class.java, 12, TimeUnit.HOURS).build()
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("Auto Backup", ExistingPeriodicWorkPolicy.KEEP, request)
     }
 }

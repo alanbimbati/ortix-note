@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.omgodse.notally.R
 import com.omgodse.notally.databinding.ActivityConfigureWidgetBinding
-import com.omgodse.notally.miscellaneous.IO
 import com.omgodse.notally.preferences.Preferences
 import com.omgodse.notally.preferences.View
 import com.omgodse.notally.recyclerview.ItemListener
@@ -50,10 +49,8 @@ class ConfigureWidget : AppCompatActivity(), ItemListener {
         val textSize = preferences.textSize.value
         val dateFormat = preferences.dateFormat.value
         val fullFormat = DateFormat.getDateInstance(DateFormat.FULL)
-        val shortFormat = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
-        val mediaRoot = IO.getExternalImagesDirectory(application)
 
-        adapter = BaseNoteAdapter(Collections.emptySet(), dateFormat, textSize, maxItems, maxLines, maxTitle, fullFormat, shortFormat, mediaRoot, this)
+        adapter = BaseNoteAdapter(Collections.emptySet(), dateFormat, textSize, maxItems, maxLines, maxTitle, fullFormat, this)
 
         binding.RecyclerView.adapter = adapter
         binding.RecyclerView.setHasFixedSize(true)
@@ -80,7 +77,7 @@ class ConfigureWidget : AppCompatActivity(), ItemListener {
     override fun onClick(position: Int) {
         if (position != -1) {
             val preferences = Preferences.getInstance(application)
-            val noteId = (adapter.currentList[position] as BaseNote).id
+            val noteId = (adapter.currentList[position] as? BaseNote ?: return).id
             preferences.updateWidget(id, noteId)
 
             val manager = AppWidgetManager.getInstance(this)

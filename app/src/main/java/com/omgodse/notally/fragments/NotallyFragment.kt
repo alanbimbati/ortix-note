@@ -5,6 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.omgodse.notally.R
+import it.ortix.note.Repo
+import it.ortix.note.core.Problem
+import kotlinx.coroutines.launch
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -61,9 +68,10 @@ abstract class NotallyFragment : Fragment(), ItemListener {
                     if (model.actionMode.isEnabled()) {
                         handleNoteSelection(item.id, position, item)
                     } else {
-                        when (item.type) {
-                            Type.NOTE -> goToActivity(TakeNote::class.java, item)
-                            Type.LIST -> goToActivity(MakeList::class.java, item)
+                        when {
+                            item.problem != Problem.NONE -> openElsewhere(item)
+                            item.type == Type.NOTE -> goToActivity(TakeNote::class.java, item)
+                            else -> goToActivity(MakeList::class.java, item)
                         }
                     }
                 }
@@ -96,9 +104,8 @@ abstract class NotallyFragment : Fragment(), ItemListener {
         val maxTitle = model.preferences.maxTitle
         val dateFormat = model.preferences.dateFormat.value
         val fullFormat = DateFormat.getDateInstance(DateFormat.FULL)
-        val shortFormat = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
 
-        adapter = BaseNoteAdapter(model.actionMode.selectedIds, dateFormat, textSize, maxItems, maxLines, maxTitle, fullFormat, shortFormat, model.mediaRoot, this)
+        adapter = BaseNoteAdapter(model.actionMode.selectedIds, dateFormat, textSize, maxItems, maxLines, maxTitle, fullFormat, this)
         adapter?.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
 
             override fun onItemRangeInserted(positionStart: Int, itemCount: Int) {
@@ -134,6 +141,24 @@ abstract class NotallyFragment : Fragment(), ItemListener {
         } else LinearLayoutManager(requireContext())
     }
 
+
+    /** File troppo grande o non di testo: lo apre un'altra app. */
+    private fun openElsewhere(baseNote: BaseNote) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(baseNote.title)
+            .setMessage(if (baseNote.problem == Problem.TOO_BIG) R.string.problem_too_big else R.string.problem_not_text)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.open_with) { _, _ ->
+                lifecycleScope.launch {
+                    val uri = Repo.document(baseNote.id)
+                    val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/plain").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    if (uri == null || runCatching { startActivity(Intent.createChooser(intent, null)) }.isFailure) {
+                        Toast.makeText(requireContext(), R.string.something_went_wrong, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            .show()
+    }
 
     private fun goToActivity(activity: Class<*>, baseNote: BaseNote) {
         val intent = Intent(requireContext(), activity)

@@ -58,11 +58,6 @@
             android:orientation="vertical"
             android:paddingBottom="16dp">
 
-            <com.omgodse.notally.view.AspectRatioRecyclerView
-                android:id="@+id/ImagePreview"
-                android:layout_width="match_parent"
-                android:layout_height="0dp" />
-
             <EditText
                 android:id="@+id/EnterTitle"
                 android:layout_width="match_parent"
@@ -83,23 +78,23 @@
                 android:paddingStart="24dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="24dp"
+                android:paddingBottom="16dp"
                 android:text="@string/date"
                 android:textAppearance="?attr/textAppearanceBody2"
                 android:textColor="?android:textColorHint" />
 
             <TextView
-                android:id="@+id/Reminder"
+                android:id="@+id/Copies"
                 style="@style/TextView.Clickable"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
                 android:paddingStart="24dp"
-                android:paddingTop="16dp"
                 android:paddingEnd="24dp"
                 android:paddingBottom="16dp"
+                android:text="@string/note_has_copies"
                 android:textAppearance="?attr/textAppearanceBody2"
-                app:drawableStartCompat="@drawable/reminder_20" />
+                android:textColor="?attr/colorPrimary"
+                android:visibility="gone" />
 
             <View
                 android:layout_width="match_parent"
@@ -143,24 +138,6 @@
                 android:textColor="?android:textColorHint"
                 app:drawableStartCompat="@drawable/add"
                 app:drawableTint="?android:textColorHint" />
-
-            <TextView
-                android:id="@+id/AudioHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="24dp"
-                android:paddingTop="16dp"
-                android:paddingEnd="24dp"
-                android:paddingBottom="12dp"
-                android:text="@string/audio_recordings"
-                android:textAppearance="?attr/textAppearanceSubtitle2" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/AudioRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:overScrollMode="never"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <com.omgodse.notally.view.PublicFlowLayout
                 android:id="@+id/LabelGroup"

@@ -1,100 +1,232 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Fragment Titles -->
     <string name="notes">Note</string>
     <string name="labels">Etichette</string>
     <string name="deleted">Cestino</string>
     <string name="archived">Archivio</string>
     <string name="settings">Impostazioni</string>
-
-    <!-- Menu Options -->
     <string name="share">Condividi</string>
-    <string name="filter">Filtra</string>
     <string name="search">Cerca</string>
     <string name="delete">Elimina</string>
     <string name="restore">Ripristina</string>
     <string name="archive">Archivia</string>
-    <string name="unarchive">Annulla Archiviazione</string>
-    <string name="delete_all">Elimina tutto</string>
+    <string name="unarchive">Togli dall’archivio</string>
+    <string name="delete_all">Svuota cestino</string>
     <string name="change_color">Cambia colore</string>
-    <string name="delete_forever">Elimina Definitivamente</string>
-
-    <!-- Pinning -->
-    <string name="pin">Fissa nota in alto</string>
-    <string name="unpin">Non fissare nota in alto</string>
-    <string name="pinned">Note fissate in alto</string>
-    <string name="others">Altro</string>
-
-    <!-- Chooser dialog hints -->
-    <string name="view_note">Vedi nota…</string>
-
-    <!-- Dialogs -->
+    <string name="make_a_copy">Duplica</string>
+    <string name="delete_forever">Elimina per sempre</string>
+    <string name="previous">Precedente</string>
+    <string name="next">Successivo</string>
+    <string name="no_results">Nessun risultato</string>
+    <string name="pin">Fissa in alto</string>
+    <string name="unpin">Non fissare più</string>
+    <string name="pinned">Fissate</string>
+    <string name="others">Altre</string>
+    <string name="view_note">Apri nota</string>
     <string name="save">Salva</string>
     <string name="edit">Modifica</string>
-    <string name="cancel">Cancella</string>
+    <string name="cancel">Annulla</string>
+    <string name="done">Fatto</string>
     <string name="open_link">Apri link</string>
-    <string name="make_list">Nuovo elenco</string>
-    <string name="take_note">Scrivere nota</string>
+    <string name="make_list">Nuova lista</string>
+    <string name="take_note">Nuova nota</string>
     <string name="add_label">Aggiungi etichetta</string>
     <string name="export">Esporta</string>
-    <string name="view_file">Visualizza file</string>
-    <string name="save_to_device">Salva sul dispositivo</string>
+    <string name="view_file">Apri file</string>
+    <string name="save_to_device">Salva sul telefono</string>
     <string name="edit_label">Modifica etichetta</string>
-    <string name="label_exists">Etichetta esiste</string>
-    <string name="delete_label">Eliminare etichetta?</string>
-    <string name="create_new">Non c\'è un etichetta.Vuoi crearne una?</string>
-    <string name="delete_all_notes">Elimina tutte le note?</string>
-    <string name="delete_note_forever">Eliminare nota definitivamente?</string>
-    <string name="your_notes_associated">Le note associate a questa etichetta non verranno eliminate</string>
-
-    <!-- Lists and Notes -->
+    <string name="label_exists">L’etichetta esiste già</string>
+    <string name="delete_label">Eliminare l’etichetta?</string>
+    <string name="create_new">Nessuna etichetta. Ne vuoi creare una?</string>
+    <string name="delete_all_notes">Svuotare il cestino? I file vengono eliminati per sempre.</string>
+    <string name="delete_selected_notes">Eliminare per sempre le note selezionate?</string>
+    <string name="delete_note_forever">Eliminare la nota per sempre?</string>
+    <string name="your_notes_associated">Le note restano. L’etichetta viene tolta dai loro file.</string>
     <string name="note">Nota</string>
-    <string name="item">Elemento</string>
-    <string name="date">Date</string>
+    <string name="item">Voce</string>
+    <string name="date">Data</string>
     <string name="title">Titolo</string>
-    <string name="add_item">Aggiungi elemento</string>
+    <string name="add_item">Aggiungi voce</string>
     <string name="drag_handle">Trascina</string>
+    <string name="uncheck_all">Togli tutte le spunte</string>
+    <string name="delete_checked">Elimina le voci spuntate</string>
     <string name="bold">Grassetto</string>
     <string name="link">Link</string>
     <string name="italic">Corsivo</string>
     <string name="strikethrough">Barrato</string>
-    <string name="clear_formatting">Cancella formattazione del testo</string>
     <string name="monospace">Monospazio</string>
-
-    <!-- Miscellaneous -->
-    <string name="saved_to_device">Salvata sul dispositivo</string>
-    <string name="saved_to_notally">Salvata su Notally</string>
-    <string name="empty_note">Nota vuota</string>
-    <string name="empty_list">Lista vuota</string>
+    <string name="saved_to_device">Salvata sul telefono</string>
+    <string name="select_labels">Scegli etichette</string>
     <string name="cant_open_link">Impossibile aprire il link</string>
-    <string name="invalid_backup">Backup invalido</string>
-    <string name="imported_backup">Backup importato</string>
-    <string name="something_went_wrong">Qualcosa è andato storto. Per favore riprova.</string>
-
-    <!-- Settings Page -->
+    <string name="something_went_wrong">Qualcosa è andato storto. Riprova.</string>
+    <string name="install_a_browser">Per aprire il link serve un browser</string>
+    <string name="cant_find_note">La nota non c’è più: è stata spostata o eliminata</string>
+    <string name="updated_from_folder">Aggiornata con le modifiche arrivate nella cartella</string>
+    <string name="too_long">Nota troppo lunga: il limite è 700 KB</string>
+    <string name="advanced">Avanzate</string>
+    <string name="advanced_summary">Chiave di Syncthing, percorso della cartella, anteprima delle note</string>
+    <string name="advanced_close">Tocca per chiudere</string>
     <string name="appearance">Aspetto</string>
-
     <string name="view">Vista</string>
     <string name="list">Lista</string>
     <string name="grid">Griglia</string>
-
     <string name="theme">Tema</string>
     <string name="dark">Scuro</string>
     <string name="light">Chiaro</string>
-    <string name="follow_system">Tema di Sistema</string>
-
+    <string name="follow_system">Come il telefono</string>
     <string name="date_format">Formato data</string>
-    <string name="none">Nessuno</string>
-
-    <string name="content_density">Densità del contenuto</string>
-    <string name="max_items_to_display">Numero massimo di elementi da visualizzare nella lista</string>
-    <string name="max_lines_to_display">Numero massimo di elementi da visualizzare nella nota</string>
-
-    <string name="backup">Backup</string>
-    <string name="export_backup">Esporta backup</string>
-    <string name="import_backup">Importa backup</string>
-
+    <string name="none">Nessuna</string>
+    <string name="text_size">Dimensione testo</string>
+    <string name="small">Piccolo</string>
+    <string name="medium">Medio</string>
+    <string name="large">Grande</string>
+    <string name="content_density">Quanto mostrare negli elenchi</string>
+    <string name="max_items_to_display">Voci di ogni lista</string>
+    <string name="max_lines_to_display">Righe di ogni nota</string>
+    <string name="max_lines_to_display_title">Righe del titolo</string>
     <string name="about">Informazioni</string>
+    <string name="about_text">Ortix Note %1$s\nDeriva da Notally 6.2 di OmGodse e collaboratori. Software libero con licenza GNU GPL 3, senza alcuna garanzia.</string>
+    <string name="origin">Notally, il progetto di origine</string>
+    <string name="contributors">Autori e traduttori di Notally</string>
+    <string name="license">Licenza GPL 3</string>
     <string name="libraries">Librerie</string>
-    <string name="rate">Recensisci questa app</string>
+    <string name="single_note_or_list">Nota o lista</string>
+    <string name="select_note">Scegli una nota</string>
+    <string name="quick_note">Nota rapida</string>
+    <string name="preview_title">Spesa</string>
+    <string name="preview_1">Latte</string>
+    <string name="preview_2">Pane</string>
+    <string name="preview_3">Mele</string>
+    <string name="dictate">Detta</string>
+    <string name="listening">Ti ascolto…</string>
+    <string name="dictation_local">La voce resta sul telefono.</string>
+    <string name="nothing_heard">Non ho sentito nulla</string>
+    <string name="dictation_failed">Il riconoscimento vocale del telefono non risponde</string>
+    <string name="dictation_needs_mic">Per dettare serve il permesso del microfono</string>
+    <string name="notes_folder">Cartella delle note</string>
+    <string name="no_folder">Nessuna: le note sono solo in questa app</string>
+    <string name="folder_gone">%1$s\nNon raggiungibile: spostata, eliminata o senza permesso</string>
+    <string name="folder_gone_short">La cartella non è raggiungibile.</string>
+    <string name="folder_read_only">%1$s\nIn sola lettura finché non modifichi una nota</string>
+    <string name="choose_folder">Scegli cartella</string>
+    <string name="choose_folder_help">Ogni nota diventa un file Markdown nella cartella che scegli. Può essere una cartella di Syncthing o stare in un vault di Obsidian. Se contiene già dei file, l’app li legge e basta finché non modifichi una nota.</string>
+    <string name="choose">Scegli</string>
+    <string name="no_picker">Su questo telefono manca il selettore di cartelle</string>
+    <string name="folder_refused">Questa cartella non si può usare</string>
+    <string name="folder_linked">Cartella collegata</string>
+    <string name="folder_read_only_toast">Cartella collegata in sola lettura: contiene già dei file</string>
+    <string name="banner_no_folder_empty">Scegli dove tenere le note come file.</string>
+    <string name="banner_no_folder">Le note sono solo in questa app, non ancora in una cartella.</string>
+    <string name="banner_gone">La cartella non è raggiungibile. Le modifiche restano sul telefono e verranno scritte quando torna.</string>
+    <string name="banner_read_only">Cartella in sola lettura finché non modifichi una nota.</string>
+    <string name="decide">Decidi</string>
+    <string name="view_">Vedi</string>
+    <string name="write_now">Scrivi ora</string>
+    <string name="missing_title">Che cosa faccio con le note sparite?</string>
+    <string name="missing_text">Dalla cartella sono spariti tutti i file delle note. Qui c’è ancora il loro testo. Se li hai eliminati tu, toglili anche da qui; altrimenti l’app può riscriverli.</string>
+    <string name="missing_rewrite">Riscrivili</string>
+    <string name="missing_drop">Toglili</string>
+    <string name="problem_too_big">Il file supera i 700 KB: qui non si apre, per non rischiare di rovinarlo.</string>
+    <string name="problem_not_text">Il file non è testo UTF-8: qui non si apre, per non rischiare di rovinarlo.</string>
+    <string name="problem_too_big_short">Troppo grande per essere aperta qui</string>
+    <string name="problem_not_text_short">Non è testo UTF-8</string>
+    <string name="open_with">Apri con…</string>
+    <string name="has_copies">Due versioni da confrontare</string>
+    <string name="note_has_copies">Di questa nota esiste un’altra versione. Tocca per confrontarle.</string>
+    <string name="conflicts">Versioni in conflitto</string>
+    <string name="no_conflicts">Nessun conflitto</string>
+    <string name="version_main">Nota</string>
+    <string name="version_copy">Copia in conflitto</string>
+    <string name="conflict_can_merge">Le due versioni si possono unire senza perdere righe. L’app non lo ha fatto da sola perché non hai mai modificato questa nota da qui.</string>
+    <string name="conflict_doubt">Le due versioni si contraddicono. Scegli tu: la versione che lasci finisce nel cestino.</string>
+    <string name="conflict_merge">Unisci</string>
+    <string name="conflict_keep_main">Tieni la nota</string>
+    <string name="conflict_keep_copy">Tieni la copia</string>
+    <string name="conflict_both">Metti tutto in una nota</string>
+    <string name="conflict_separate">Tienile come due note</string>
+    <string name="copy_path">Copia percorso</string>
+    <string name="path_copied">Percorso copiato: %1$s</string>
+    <string name="st_none">Non collegata</string>
+    <string name="st_linked">Collegata a Syncthing</string>
+    <string name="st_syncing">In sincronizzazione</string>
+    <string name="st_updated">Aggiornata su</string>
+    <string name="st_off">Syncthing spento o non raggiungibile</string>
+    <string name="st_checking">Controllo in corso…</string>
+    <string name="st_ignored">Se l’altro dispositivo ignora un file, Syncthing non lo segnala: lì il file potrebbe non esserci.</string>
+    <string name="st_missing_one">manca 1 elemento</string>
+    <string name="st_missing_many">mancano %1$d elementi</string>
+    <string name="st_wrong_key">Syncthing non accetta la chiave. Copiala di nuovo: cambia se Syncthing viene reinstallato.</string>
+    <string name="st_new_certificate">Syncthing si presenta con un certificato diverso, quindi la chiave non è stata inviata. Se l’hai reinstallato, inserisci di nuovo la chiave.</string>
+    <string name="st_unknown_marker">Syncthing è attivo ma non ha questa cartella: il segnale può essere rimasto da un collegamento precedente.</string>
+    <string name="st_unknown">Syncthing è attivo ma non ha questa cartella.</string>
+    <string name="st_paused">In Syncthing questa cartella è in pausa.</string>
+    <string name="st_alone">In Syncthing non è condivisa con nessun altro dispositivo.</string>
+    <string name="st_error">Syncthing segnala un errore su questa cartella: %1$s</string>
+    <string name="st_not_accepted">non ha ancora accettato la cartella</string>
+    <string name="st_device_paused">cartella in pausa</string>
+    <string name="st_has_all">ha tutto, ora non è connesso</string>
+    <string name="st_offline_missing_one">non connesso, manca 1 elemento</string>
+    <string name="st_offline_missing">non connesso, mancano %1$d elementi</string>
+    <string name="st_never_connected">non ancora connesso</string>
+    <string name="st_here_missing_one">Su questo telefono: manca 1 elemento</string>
+    <string name="st_here_missing">Su questo telefono: mancano %1$d elementi</string>
+    <string name="st_receive_only">In Syncthing questa cartella è in sola ricezione: le modifiche fatte qui non partono.</string>
+    <string name="st_unknown_files">Syncthing non conosce l’ultima versione di alcuni file: forse sono esclusi da un filtro o la cartella non è ancora stata controllata.</string>
+    <string name="st_reading">Syncthing deve ancora leggere le ultime modifiche.</string>
+    <string name="st_marker_here">La cartella contiene il segnale di Syncthing%1$s. Vuol dire che è stata aggiunta a Syncthing su questo telefono, non che Syncthing sia acceso né che i dati siano arrivati altrove.</string>
+    <string name="st_marker_above">Una cartella superiore contiene il segnale di Syncthing%1$s. Vuol dire che è stata aggiunta a Syncthing su questo telefono, non che Syncthing sia acceso né che i dati siano arrivati altrove.</string>
+    <string name="st_needs_key">Per saperlo serve la chiave, in «Avanzate».</string>
+    <string name="st_versions">Syncthing conserva qui le versioni precedenti dei file.</string>
+    <string name="st_incoming">File in arrivo: %1$d.</string>
+    <string name="st_help_off">Apri Syncthing e controlla che sia in esecuzione: può essersi fermato per le sue condizioni di funzionamento, per esempio la batteria o il Wi-Fi. Le note funzionano lo stesso. Se sei passato a Ortix, in «Avanzate» tocca «Dimentica la chiave».</string>
+    <string name="st_help_ortix_install">Syncthing è dentro l’app Ortix, e in questa cartella non c’è ancora il suo segnale.\n1. Installa l’app Ortix e aprila.</string>
+    <string name="st_help_ortix_open">Syncthing è dentro l’app Ortix, e in questa cartella non c’è ancora il suo segnale.\n1. Apri l’app Ortix.</string>
+    <string name="st_help_ortix_steps">2. In Ortix apri «Sincronizzazione». La prima volta tocca «Avvia Syncthing in Ortix», poi «Aggiungi dispositivo».\n3. Tocca «Cartelle delle app Ortix». Alla voce Ortix Note tocca «Cambia cartella» e scegli la cartella delle note. Se Ortix Note è già sotto «Pronte», tocca prima «Togli».\n4. Lascia la spunta solo sulle app che vuoi, scegli il dispositivo e tocca «Prepara».\n5. Accetta la cartella sull’altro dispositivo. Lo stato si vede in Ortix.</string>
+    <string name="st_help_external">In alternativa, con un Syncthing esterno: apri «Avanzate», tocca «Copia percorso» e aggiungi lì una cartella con quel percorso. Non usare due Syncthing sulla stessa cartella.</string>
+    <string name="st_state_in_ortix">Con Ortix lo stato si vede in Ortix, in «Sincronizzazione». Con un Syncthing esterno serve la chiave, in «Avanzate».</string>
+    <string name="st_help_above">Se hai condiviso una cartella superiore, Android può non lasciarla vedere: in quel caso serve la chiave, in «Avanzate».</string>
+    <string name="st_no_folder">Scegli prima la cartella delle note.</string>
+    <string name="st_open_ortix">Apri Ortix</string>
+    <string name="st_open_app">Apri Syncthing-Fork</string>
+    <string name="st_check">Ricontrolla</string>
+    <string name="st_enter_key">Inserisci la chiave (facoltativa)</string>
+    <string name="st_forget">Dimentica la chiave</string>
+    <string name="st_forget_title">Dimenticare la chiave?</string>
+    <string name="st_forget_text">L’app non chiederà più conferme a Syncthing. Cartella e note restano come sono.</string>
+    <string name="st_key_title">Chiave di Syncthing</string>
+    <string name="st_key_help">Ogni Syncthing ha una chiave sua. In Syncthing-Fork, con Syncthing in esecuzione:\nImpostazioni → Opzioni di Syncthing → Chiave API. Un tocco la copia.</string>
+    <string name="st_key_hint">Chiave API</string>
+    <string name="st_port">Porta</string>
+    <string name="st_key_privacy">Resta cifrata su questo telefono e viene usata solo per leggere lo stato da Syncthing, qui sul telefono.</string>
+    <string name="st_paste">Incolla</string>
+    <string name="st_from_export">Leggila da un’esportazione</string>
+    <string name="st_export_title">Leggere la chiave da un’esportazione?</string>
+    <string name="st_export_text">Scegli il file esportato da Syncthing-Fork (config.zip, senza password). L’app ne legge solo la chiave API. Il file contiene anche le chiavi private di Syncthing: dopo ti conviene eliminarlo.</string>
+    <string name="st_export_no_key">Nessuna chiave leggibile in questo file. Se l’esportazione ha una password, copia la chiave da Syncthing.</string>
+    <string name="st_link">Collega</string>
+    <string name="st_key_saved">Chiave accettata e salvata cifrata su questo telefono</string>
+    <string name="st_not_a_key">Non sembra una chiave API: copiala di nuovo da Syncthing.</string>
+    <string name="st_key_refused">Syncthing non accetta questa chiave. Copiala di nuovo.</string>
+    <string name="st_unreachable">Syncthing spento o non raggiungibile. Aprilo, controlla che sia in esecuzione e riprova.</string>
+    <string name="st_cannot_encrypt">Il telefono non riesce a cifrare la chiave, quindi non è stata salvata.</string>
+    <plurals name="banner_missing">
+        <item quantity="one">È sparita %d nota dalla cartella.</item>
+        <item quantity="other">Sono sparite tutte le %d note dalla cartella.</item>
+        <item quantity="many">Sono sparite tutte le %d note dalla cartella.</item>
+    </plurals>
+    <plurals name="banner_conflicts">
+        <item quantity="one">Una nota ha due versioni.</item>
+        <item quantity="other">%d note hanno più versioni.</item>
+        <item quantity="many">%d note hanno più versioni.</item>
+    </plurals>
+    <plurals name="banner_only_here">
+        <item quantity="one">Cartella in sola lettura. %d nota è solo sul telefono.</item>
+        <item quantity="other">Cartella in sola lettura. %d note sono solo sul telefono.</item>
+        <item quantity="many">Cartella in sola lettura. %d note sono solo sul telefono.</item>
+    </plurals>
+    <plurals name="banner_waiting">
+        <item quantity="one">%d nota ancora da scrivere nella cartella.</item>
+        <item quantity="other">%d note ancora da scrivere nella cartella.</item>
+        <item quantity="many">%d note ancora da scrivere nella cartella.</item>
+    </plurals>
 </resources>

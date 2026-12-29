@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground"
+    android:orientation="horizontal"
+    android:theme="@style/Widget">
+
+    <TextView
+        android:id="@+id/TakeNote"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?android:selectableItemBackground"
+        android:drawableTop="@drawable/edit"
+        android:drawableTint="?android:textColorPrimary"
+        android:drawablePadding="4dp"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="@string/note"
+        android:textAppearance="@style/TextAppearance.Subtitle2"
+        android:textColor="?android:textColorPrimary" />
+
+    <TextView
+        android:id="@+id/MakeList"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?android:selectableItemBackground"
+        android:drawableTop="@drawable/checkbox"
+        android:drawableTint="?android:textColorPrimary"
+        android:drawablePadding="4dp"
+        android:gravity="center"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:text="@string/list"
+        android:textAppearance="@style/TextAppearance.Subtitle2"
+        android:textColor="?android:textColorPrimary" />
+
+</LinearLayout>

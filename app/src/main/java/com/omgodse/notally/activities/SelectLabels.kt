@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import it.ortix.note.core.MdDoc
 import com.omgodse.notally.R
 import com.omgodse.notally.databinding.ActivityLabelBinding
 import com.omgodse.notally.databinding.DialogInputBinding
@@ -60,7 +61,7 @@ class SelectLabels : AppCompatActivity() {
             .setView(binding.root)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { dialog, _ ->
-                val value = binding.EditText.text.toString().trim()
+                val value = MdDoc.cleanTag(binding.EditText.text.toString())
                 if (value.isNotEmpty()) {
                     val label = Label(value)
                     model.insertLabel(label) { success ->

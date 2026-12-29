@@ -2,9 +2,10 @@
 <resources>
 
     <style name="AppTheme" parent="Base.AppTheme">
-        <item name="colorPrimary">@color/LightBlue100</item>
-        <item name="alternateFabTint">?attr/colorOnSecondary</item>
-        <item name="alternateFabBackground">@color/Indigo100</item>
+        <item name="colorPrimary">@color/ortix_primary</item>
+        <item name="colorOnPrimary">@color/ortix_onPrimary</item>
+        <item name="alternateFabTint">@color/ortix_onPrimaryContainer</item>
+        <item name="alternateFabBackground">@color/ortix_primaryContainer</item>
     </style>
 
 </resources>

@@ -12,4 +12,13 @@
     <color name="Flower">#880E4F</color>
     <color name="Blossom">#6D394F</color>
     <color name="Clay">#4B443A</color>
+
+    <color name="ortix_primary">#8FD86E</color>
+    <color name="ortix_onPrimary">#0B2A06</color>
+    <color name="ortix_primaryContainer">#1C5216</color>
+    <color name="ortix_onPrimaryContainer">#C9EDB2</color>
+
+    <color name="good">#7FDA96</color>
+    <color name="bad">#F2B8B5</color>
+    <color name="plain">#E3E3E3</color>
 </resources>

@@ -34,14 +34,13 @@ import com.omgodse.notally.databinding.ActivityMainBinding
 import com.omgodse.notally.databinding.DialogColorBinding
 import com.omgodse.notally.miscellaneous.Operations
 import com.omgodse.notally.miscellaneous.add
-import com.omgodse.notally.miscellaneous.applySpans
 import com.omgodse.notally.recyclerview.ItemListener
 import com.omgodse.notally.recyclerview.adapter.ColorAdapter
 import com.omgodse.notally.room.BaseNote
 import com.omgodse.notally.room.Color
 import com.omgodse.notally.room.Folder
-import com.omgodse.notally.room.Type
 import com.omgodse.notally.viewmodels.BaseNoteModel
+import it.ortix.note.core.Problem
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -53,6 +52,7 @@ class MainActivity : AppCompatActivity() {
 
     private val model: BaseNoteModel by viewModels()
 
+    @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         if (model.actionMode.enabled.value) {
             model.actionMode.close(true)
@@ -155,16 +155,18 @@ class MainActivity : AppCompatActivity() {
                     pinned.onClick { model.pinBaseNote(!baseNote.pinned) }
                 }
 
-                pinned.setVisible(count == 1)
-                share.setVisible(count == 1)
-                labels.setVisible(count == 1)
-                export.setVisible(count == 1)
-                changeColor.setVisible(true)
-                copy.setVisible(true)
+                // Un file troppo grande o non di testo si può spostare, non modificare.
+                val readable = model.actionMode.selectedNotes.values.all { it.problem == Problem.NONE }
+                pinned.setVisible(count == 1 && readable)
+                share.setVisible(count == 1 && readable)
+                labels.setVisible(count == 1 && readable)
+                export.setVisible(count == 1 && readable)
+                changeColor.setVisible(readable)
+                copy.setVisible(readable)
 
                 val folder = baseNote.folder
                 delete.setVisible(folder == Folder.NOTES || folder == Folder.ARCHIVED)
-                archive.setVisible(folder == Folder.NOTES)
+                archive.setVisible(folder == Folder.NOTES && readable)
                 restore.setVisible(folder == Folder.DELETED)
                 unarchive.setVisible(folder == Folder.ARCHIVED)
                 deleteForever.setVisible(folder == Folder.DELETED)
@@ -179,7 +181,7 @@ class MainActivity : AppCompatActivity() {
 
         export.add("PDF").onClick { exportToPDF() }
         export.add("TXT").onClick { exportToTXT() }
-        export.add("JSON").onClick { exportToJSON() }
+        export.add("MD").onClick { exportToMD() }
         export.add("HTML").onClick { exportToHTML() }
 
         return export.item
@@ -193,13 +195,14 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private fun share() {
+    /** La nota intera, non l'estratto dell'elenco. */
+    private fun withFull(action: suspend (note: BaseNoteModel.Full) -> Unit) {
         val baseNote = model.actionMode.getFirstNote()
-        val body = when (baseNote.type) {
-            Type.NOTE -> baseNote.body.applySpans(baseNote.spans)
-            Type.LIST -> Operations.getBody(baseNote.items)
-        }
-        Operations.shareNote(this, baseNote.title, body)
+        lifecycleScope.launch { model.getFull(baseNote)?.let { action(it) } }
+    }
+
+    private fun share() = withFull { note ->
+        Operations.shareNote(this, note.title, if (note.list) Operations.getBody(note.items) else note.text)
     }
 
     private fun changeColor() {
@@ -267,9 +270,8 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    private fun exportToPDF() {
-        val baseNote = model.actionMode.getFirstNote()
-        model.getPDFFile(baseNote, object : PostPDFGenerator.OnResult {
+    private fun exportToPDF() = withFull { note ->
+        model.getPDFFile(note, object : PostPDFGenerator.OnResult {
 
             override fun onSuccess(file: File) {
                 showFileOptionsDialog(file, "application/pdf")
@@ -281,29 +283,11 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun exportToTXT() {
-        val baseNote = model.actionMode.getFirstNote()
-        lifecycleScope.launch {
-            val file = model.getTXTFile(baseNote)
-            showFileOptionsDialog(file, "text/plain")
-        }
-    }
+    private fun exportToTXT() = withFull { note -> showFileOptionsDialog(model.getTXTFile(note), "text/plain") }
 
-    private fun exportToJSON() {
-        val baseNote = model.actionMode.getFirstNote()
-        lifecycleScope.launch {
-            val file = model.getJSONFile(baseNote)
-            showFileOptionsDialog(file, "application/json")
-        }
-    }
+    private fun exportToMD() = withFull { note -> showFileOptionsDialog(model.getMDFile(note), "text/markdown") }
 
-    private fun exportToHTML() {
-        val baseNote = model.actionMode.getFirstNote()
-        lifecycleScope.launch {
-            val file = model.getHTMLFile(baseNote)
-            showFileOptionsDialog(file, "text/html")
-        }
-    }
+    private fun exportToHTML() = withFull { note -> showFileOptionsDialog(model.getHTMLFile(note), "text/html") }
 
 
     private fun showFileOptionsDialog(file: File, mimeType: String) {
@@ -329,6 +313,8 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(Intent.ACTION_SEND)
         intent.type = mimeType
         intent.putExtra(Intent.EXTRA_STREAM, uri)
+        intent.clipData = android.content.ClipData.newRawUri(null, uri)
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
         val chooser = Intent.createChooser(intent, null)
         startActivity(chooser)

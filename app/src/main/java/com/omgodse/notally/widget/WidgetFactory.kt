@@ -7,15 +7,21 @@ import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import com.omgodse.notally.R
-import com.omgodse.notally.room.BaseNote
-import com.omgodse.notally.room.NotallyDatabase
+import com.omgodse.notally.room.ListItem
 import com.omgodse.notally.room.Type
+import it.ortix.note.Repo
+import it.ortix.note.core.MdDoc
+import it.ortix.note.core.Problem
+import it.ortix.note.data.RoomIndex
+import it.ortix.note.ui.Markdown
 import java.text.DateFormat
 
 class WidgetFactory(private val app: Application, private val id: Long) : RemoteViewsService.RemoteViewsFactory {
 
-    private var baseNote: BaseNote? = null
-    private val database = NotallyDatabase.getDatabase(app)
+    /** La nota intera, letta dall'indice. */
+    private class Shown(val type: Type, val title: String, val timestamp: Long, val body: String, val items: List<ListItem>)
+
+    private var baseNote: Shown? = null
 
     override fun onCreate() {}
 
@@ -33,12 +39,17 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
     }
 
     override fun onDataSetChanged() {
-        baseNote = database.getBaseNoteDao().get(id)
+        baseNote = Repo.getNow(id)?.takeIf { !it.trashed && !it.purge && it.problem == Problem.NONE }?.let { rec ->
+            val doc = MdDoc.parse(rec.text)
+            val row = RoomIndex.row(rec, doc)
+            Shown(row.type, row.title, row.timestamp, if (doc.isList) "" else doc.text.take(5000), doc.tasks.map { ListItem(it.body, it.checked) })
+        }
     }
 
     override fun getViewAt(position: Int): RemoteViews {
         val copy = baseNote
-        requireNotNull(copy)
+        // La nota può essere cambiata tra il conteggio e questa riga.
+        if (copy == null || (copy.type == Type.LIST && position > copy.items.size)) return RemoteViews(app.packageName, R.layout.widget_note)
 
         return when (copy.type) {
             Type.NOTE -> getNoteView(copy)
@@ -51,7 +62,7 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
     }
 
 
-    private fun getNoteView(note: BaseNote): RemoteViews {
+    private fun getNoteView(note: Shown): RemoteViews {
         val view = RemoteViews(app.packageName, R.layout.widget_note)
 
         if (note.title.isNotEmpty()) {
@@ -64,7 +75,7 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
         view.setTextViewText(R.id.Date, date)
 
         if (note.body.isNotEmpty()) {
-            view.setTextViewText(R.id.Note, note.body)
+            view.setTextViewText(R.id.Note, Markdown.plain(note.body))
             view.setViewVisibility(R.id.Note, View.VISIBLE)
         } else view.setViewVisibility(R.id.Note, View.GONE)
 
@@ -75,7 +86,7 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
     }
 
 
-    private fun getListHeaderView(list: BaseNote): RemoteViews {
+    private fun getListHeaderView(list: Shown): RemoteViews {
         val view = RemoteViews(app.packageName, R.layout.widget_list_header)
 
         if (list.title.isNotEmpty()) {
@@ -93,7 +104,7 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
         return view
     }
 
-    private fun getListItemView(index: Int, list: BaseNote): RemoteViews {
+    private fun getListItemView(index: Int, list: Shown): RemoteViews {
         val view = RemoteViews(app.packageName, R.layout.widget_list_item)
 
         val item = list.items[index]
@@ -103,6 +114,7 @@ class WidgetFactory(private val app: Application, private val id: Long) : Remote
             view.setCompoundButtonChecked(R.id.CheckBox, item.checked)
             val intent = Intent(WidgetProvider.ACTION_CHECKED_CHANGED)
             intent.putExtra(WidgetProvider.EXTRA_POSITION, index)
+            intent.putExtra(WidgetProvider.EXTRA_BODY, item.body)
             val response = RemoteViews.RemoteResponse.fromFillInIntent(intent)
             view.setOnCheckedChangeResponse(R.id.CheckBox, response)
         } else {

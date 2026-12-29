@@ -1,27 +1,24 @@
 package com.omgodse.notally.activities
 
 import android.content.Intent
-import android.graphics.Typeface
 import android.net.Uri
-import android.text.Spanned
-import android.text.style.CharacterStyle
-import android.text.style.StrikethroughSpan
-import android.text.style.StyleSpan
-import android.text.style.TypefaceSpan
 import android.text.style.URLSpan
 import android.util.Patterns
 import android.view.ActionMode
+import android.view.GestureDetector
 import android.view.Menu
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.widget.Toast
-import androidx.core.text.getSpans
+import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.omgodse.notally.LinkMovementMethod
-import com.omgodse.notally.MarkerSpan
 import com.omgodse.notally.R
 import com.omgodse.notally.miscellaneous.add
 import com.omgodse.notally.miscellaneous.setOnNextAction
 import com.omgodse.notally.room.Type
+import it.ortix.note.core.MdDoc
+import it.ortix.note.ui.Markdown
 
 class TakeNote : NotallyActivity(Type.NOTE) {
 
@@ -38,8 +35,17 @@ class TakeNote : NotallyActivity(Type.NOTE) {
     }
 
 
+    override fun dictated(text: String) {
+        val at = binding.EnterBody.selectionEnd.let { if (it < 0) model.body.length else it }
+        val space = if (at > 0 && !model.body[at - 1].isWhitespace()) " " else ""
+        model.body.insert(at, space + text)
+    }
+
     private fun setupEditor() {
         setupMovementMethod()
+        setupCheckboxes()
+        Markdown.attach(binding.EnterBody)
+        binding.EnterBody.doAfterTextChanged { changed() }
 
         binding.EnterBody.customSelectionActionModeCallback = object : ActionMode.Callback {
             override fun onPrepareActionMode(mode: ActionMode?, menu: Menu?) = false
@@ -52,27 +58,23 @@ class TakeNote : NotallyActivity(Type.NOTE) {
                 try {
                     if (menu != null) {
                         menu.add(R.string.bold, 0) {
-                            applySpan(StyleSpan(Typeface.BOLD))
+                            format("**")
                             mode?.finish()
                         }
                         menu.add(R.string.link, 0) {
-                            applySpan(URLSpan(null))
+                            link()
                             mode?.finish()
                         }
                         menu.add(R.string.italic, 0) {
-                            applySpan(StyleSpan(Typeface.ITALIC))
+                            format("*")
                             mode?.finish()
                         }
                         menu.add(R.string.monospace, 0) {
-                            applySpan(TypefaceSpan("monospace"))
+                            format("`")
                             mode?.finish()
                         }
                         menu.add(R.string.strikethrough, 0) {
-                            applySpan(StrikethroughSpan())
-                            mode?.finish()
-                        }
-                        menu.add(R.string.clear_formatting, 0) {
-                            removeSpans()
+                            format("~~")
                             mode?.finish()
                         }
                     }
@@ -92,58 +94,51 @@ class TakeNote : NotallyActivity(Type.NOTE) {
         val items = arrayOf(getString(R.string.edit), getString(R.string.open_link))
         val movementMethod = LinkMovementMethod { span ->
             MaterialAlertDialogBuilder(this)
-                .setItems(items) { dialog, which ->
-                    if (which == 1) {
-                        val spanStart = binding.EnterBody.text?.getSpanStart(span)
-                        val spanEnd = binding.EnterBody.text?.getSpanEnd(span)
-
-                        ifBothNotNullAndInvalid(spanStart, spanEnd) { start, end ->
-                            val text = binding.EnterBody.text?.substring(start, end)
-                            if (text != null) {
-                                val link = getURLFrom(text)
-                                val uri = Uri.parse(link)
-
-                                val intent = Intent(Intent.ACTION_VIEW, uri)
-                                try {
-                                    startActivity(intent)
-                                } catch (exception: Exception) {
-                                    Toast.makeText(this, R.string.cant_open_link, Toast.LENGTH_LONG).show()
-                                }
-                            }
-                        }
-                    }
-                }.show()
+                .setItems(items) { _, which -> if (which == 1) open(span) }
+                .show()
         }
         binding.EnterBody.movementMethod = movementMethod
     }
 
 
-    private fun removeSpans() {
-        val selectionEnd = binding.EnterBody.selectionEnd
-        val selectionStart = binding.EnterBody.selectionStart
+    private fun open(span: URLSpan) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(span.url)))
+        } catch (exception: Exception) {
+            Toast.makeText(this, R.string.cant_open_link, Toast.LENGTH_LONG).show()
+        }
+    }
 
-        ifBothNotNullAndInvalid(selectionStart, selectionEnd) { start, end ->
-            binding.EnterBody.text?.getSpans<CharacterStyle>(start, end)?.forEach { span ->
-                if (span !is MarkerSpan) {
-                    binding.EnterBody.text?.removeSpan(span)
-                }
+    /** Un tocco sulla casella la spunta, altrove mette il cursore come sempre. */
+    private fun setupCheckboxes() {
+        val view = binding.EnterBody
+        val taps = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onSingleTapUp(event: MotionEvent): Boolean {
+                val layout = view.layout ?: return false
+                val x = event.x - view.totalPaddingLeft + view.scrollX
+                val line = layout.getLineForVertical((event.y - view.totalPaddingTop + view.scrollY).toInt())
+                if (x > layout.getLineRight(line)) return false
+                val (at, new) = MdDoc.toggleAt(model.body, layout.getOffsetForHorizontal(line, x)) ?: return false
+                model.body.replace(at, at + 1, new.toString())
+                return true
             }
-        }
+        })
+        view.setOnTouchListener { _, event -> taps.onTouchEvent(event) }
     }
 
-    private fun applySpan(span: Any) {
-        val selectionEnd = binding.EnterBody.selectionEnd
-        val selectionStart = binding.EnterBody.selectionStart
-
-        ifBothNotNullAndInvalid(selectionStart, selectionEnd) { start, end ->
-            binding.EnterBody.text?.setSpan(span, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        }
+    private fun selection(function: (start: Int, end: Int) -> Unit) {
+        val start = binding.EnterBody.selectionStart
+        val end = binding.EnterBody.selectionEnd
+        if (start in 0 until end) function(start, end)
     }
 
-    private fun ifBothNotNullAndInvalid(start: Int?, end: Int?, function: (start: Int, end: Int) -> Unit) {
-        if (start != null && start != -1 && end != null && end != -1) {
-            function.invoke(start, end)
-        }
+    private fun format(mark: String) = selection { start, end -> Markdown.toggle(model.body, start, end, mark) }
+
+    private fun link() = selection { start, end ->
+        val text = model.body.substring(start, end)
+        val url = getURLFrom(text).takeIf { it != text || it.contains("://") }
+        model.body.replace(start, end, "[$text](${url.orEmpty()})")
+        if (url == null) binding.EnterBody.setSelection(start + text.length + 3)
     }
 
 

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import it.ortix.note.core.MdDoc
 import com.omgodse.notally.MenuDialog
 import com.omgodse.notally.R
 import com.omgodse.notally.databinding.DialogInputBinding
@@ -101,7 +102,7 @@ class Labels : Fragment(), ItemListener {
             .setView(dialogBinding.root)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { dialog, _ ->
-                val value = dialogBinding.EditText.text.toString().trim()
+                val value = MdDoc.cleanTag(dialogBinding.EditText.text.toString())
                 if (value.isNotEmpty()) {
                     val label = Label(value)
                     model.insertLabel(label) { success: Boolean ->
@@ -135,7 +136,7 @@ class Labels : Fragment(), ItemListener {
             .setTitle(R.string.edit_label)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.save) { dialog, _ ->
-                val value = dialogBinding.EditText.text.toString().trim()
+                val value = MdDoc.cleanTag(dialogBinding.EditText.text.toString())
                 if (value.isNotEmpty()) {
                     model.updateLabel(oldValue, value) { success ->
                         if (success) {

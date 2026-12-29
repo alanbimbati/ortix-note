@@ -13,8 +13,6 @@ import com.omgodse.notally.recyclerview.viewholder.HeaderVH
 import com.omgodse.notally.room.BaseNote
 import com.omgodse.notally.room.Header
 import com.omgodse.notally.room.Item
-import org.ocpsoft.prettytime.PrettyTime
-import java.io.File
 import java.text.DateFormat
 
 class BaseNoteAdapter(
@@ -25,12 +23,8 @@ class BaseNoteAdapter(
     private val maxLines: Int,
     private val maxTitle: Int,
     private val fullFormat: DateFormat,
-    private val shortFormat: DateFormat,
-    private val mediaRoot: File?,
     private val listener: ItemListener
 ) : ListAdapter<Item, RecyclerView.ViewHolder>(DiffCallback) {
-
-    private val prettyTime = PrettyTime()
 
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position)) {
@@ -42,7 +36,7 @@ class BaseNoteAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
             is Header -> (holder as HeaderVH).bind(item)
-            is BaseNote -> (holder as BaseNoteVH).bind(item, mediaRoot, selectedIds.contains(item.id))
+            is BaseNote -> (holder as BaseNoteVH).bind(item, selectedIds.contains(item.id))
         }
     }
 
@@ -61,7 +55,7 @@ class BaseNoteAdapter(
             }
             else -> {
                 val binding = RecyclerBaseNoteBinding.inflate(inflater, parent, false)
-                BaseNoteVH(binding, dateFormat, textSize, maxItems, maxLines, maxTitle, listener, prettyTime, fullFormat, shortFormat)
+                BaseNoteVH(binding, dateFormat, textSize, maxItems, maxLines, maxTitle, listener, fullFormat)
             }
         }
     }

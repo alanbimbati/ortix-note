@@ -1,6 +1,8 @@
 package com.omgodse.notally.activities
 
+import android.view.Menu
 import android.view.inputmethod.InputMethodManager
+import com.omgodse.notally.R
 import com.omgodse.notally.miscellaneous.setOnNextAction
 import com.omgodse.notally.recyclerview.ListItemListener
 import com.omgodse.notally.recyclerview.adapter.MakeListAdapter
@@ -25,6 +27,34 @@ class MakeList : NotallyActivity(Type.LIST) {
     }
 
 
+    override fun dictated(text: String) {
+        val new = text.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+        while (model.items.isNotEmpty() && model.items.last().let { it.body.isBlank() && it.src < 0 }) {
+            model.items.removeAt(model.items.lastIndex)
+            adapter.notifyItemRemoved(model.items.size)
+        }
+        new.forEach { model.items.add(ListItem(it, false)) }
+        adapter.notifyItemRangeInserted(model.items.size - new.size, new.size)
+        changed()
+    }
+
+    override fun refreshItems() = adapter.notifyDataSetChanged()
+
+    override fun addToMenu(menu: Menu) {
+        menu.add(R.string.uncheck_all).setOnMenuItemClickListener {
+            model.items.forEach { it.checked = false }
+            refreshItems()
+            changed()
+            true
+        }
+        menu.add(R.string.delete_checked).setOnMenuItemClickListener {
+            model.items.removeAll { it.checked }
+            refreshItems()
+            changed()
+            true
+        }
+    }
+
     override fun setupListeners() {
         super.setupListeners()
         binding.AddItem.setOnClickListener {
@@ -41,6 +71,7 @@ class MakeList : NotallyActivity(Type.LIST) {
             override fun delete(position: Int) {
                 model.items.removeAt(position)
                 adapter.notifyItemRemoved(position)
+                changed()
             }
 
             override fun moveToNext(position: Int) {
@@ -48,10 +79,12 @@ class MakeList : NotallyActivity(Type.LIST) {
             }
 
             override fun textChanged(position: Int, text: String) {
+                if (model.items[position].body != text) changed()
                 model.items[position].body = text
             }
 
             override fun checkedChanged(position: Int, checked: Boolean) {
+                if (model.items[position].checked != checked) changed()
                 model.items[position].checked = checked
             }
         })

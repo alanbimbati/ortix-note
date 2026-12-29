@@ -1,8 +1,8 @@
 package com.omgodse.notally.preferences
 
 import android.content.Context
+import android.text.format.DateUtils
 import com.omgodse.notally.R
-import org.ocpsoft.prettytime.PrettyTime
 import java.text.DateFormat
 import java.util.Date
 
@@ -63,7 +63,7 @@ object DateFormat : ListInfo {
     override fun getEntries(context: Context): Array<String> {
         val none = context.getString(R.string.none)
         val date = Date(System.currentTimeMillis() - 86400000)
-        val relative = PrettyTime().format(date)
+        val relative = DateUtils.getRelativeTimeSpanString(date.time, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
         val absolute = DateFormat.getDateInstance(DateFormat.FULL).format(date)
         return arrayOf(none, relative, absolute)
     }

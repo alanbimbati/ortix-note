@@ -25,10 +25,14 @@
     </style>
 
     <style name="AppTheme" parent="Base.AppTheme">
-        <item name="colorPrimaryDark">@color/Black</item>
-        <item name="colorPrimary">@color/LightBlue500</item>
-        <item name="alternateFabTint">@color/LightBlue500</item>
-        <item name="alternateFabBackground">@color/Blue50</item>
+        <item name="colorPrimaryDark">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">@color/Transparent</item>
+        <item name="colorPrimary">@color/ortix_primary</item>
+        <item name="colorOnPrimary">@color/ortix_onPrimary</item>
+        <item name="alternateFabTint">@color/ortix_onPrimaryContainer</item>
+        <item name="alternateFabBackground">@color/ortix_primaryContainer</item>
     </style>
 
     <style name="Widget" parent="AppTheme" />

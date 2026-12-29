@@ -17,27 +17,7 @@
         android:orientation="vertical"
         android:theme="@style/Colorless">
 
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.omgodse.notally.view.AspectRatioImageView
-                android:id="@+id/ImageView"
-                android:layout_width="match_parent"
-                android:layout_height="0dp" />
-
-            <com.omgodse.notally.view.AspectRatioTextView
-                android:id="@+id/Message"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:gravity="center"
-                android:text="@string/cant_load_image"
-                android:textAppearance="?attr/textAppearanceBody2" />
-
-        </FrameLayout>
-
         <Space
-            android:id="@+id/Space"
             android:layout_width="match_parent"
             android:layout_height="16dp" />
 
@@ -148,15 +128,14 @@
             app:lineSpacing="8dp" />
 
         <TextView
-            android:id="@+id/Reminder"
+            android:id="@+id/Info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawablePadding="8dp"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:paddingBottom="16dp"
             android:textAppearance="?attr/textAppearanceBody2"
-            app:drawableStartCompat="@drawable/reminder_16" />
+            android:textColor="?attr/colorControlNormal" />
 
     </LinearLayout>
 

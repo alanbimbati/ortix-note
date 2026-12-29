@@ -25,11 +25,7 @@ class Preferences private constructor(app: Application) {
     var maxLines = getSeekbarPref(MaxLines)
     var maxTitle = getSeekbarPref(MaxTitle)
 
-    val autoBackup = BetterLiveData(getTextPref(AutoBackup))
-
     private fun getListPref(info: ListInfo) = requireNotNull(preferences.getString(info.key, info.defaultValue))
-
-    private fun getTextPref(info: TextInfo) = requireNotNull(preferences.getString(info.key, info.defaultValue))
 
     private fun getSeekbarPref(info: SeekbarInfo) = requireNotNull(preferences.getInt(info.key, info.defaultValue))
 
@@ -89,15 +85,6 @@ class Preferences private constructor(app: Application) {
         }
     }
 
-    fun savePreference(info: TextInfo, value: String) {
-        editor.putString(info.key, value)
-        editor.commit()
-        when (info) {
-            AutoBackup -> autoBackup.postValue(getTextPref(info))
-        }
-    }
-
-
     fun showDateCreated(): Boolean {
         return dateFormat.value != DateFormat.none
     }
@@ -108,11 +95,7 @@ class Preferences private constructor(app: Application) {
         private var instance: Preferences? = null
 
         fun getInstance(app: Application): Preferences {
-            return instance ?: synchronized(this) {
-                val instance = Preferences(app)
-                this.instance = instance
-                return instance
-            }
+            return instance ?: synchronized(this) { instance ?: Preferences(app).also { instance = it } }
         }
     }
 }

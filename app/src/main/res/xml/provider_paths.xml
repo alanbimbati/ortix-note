@@ -3,13 +3,4 @@
     <cache-path
         name="exported"
         path="/exported" />
-    <files-path
-        name="logs"
-        path="/logs" />
-    <external-media-path
-        name="images"
-        path="/Images" />
-    <external-media-path
-        name="audios"
-        path="/Audios" />
 </paths>

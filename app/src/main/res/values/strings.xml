@@ -1,50 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Notally</string>
-
-    <!-- Fragment Titles -->
+    <string name="app_name" translatable="false">Ortix Note</string>
+    <string name="syncthing" translatable="false">Syncthing</string>
     <string name="notes">Notes</string>
     <string name="labels">Labels</string>
-    <string name="deleted">Deleted</string>
-    <string name="archived">Archived</string>
+    <string name="deleted">Trash</string>
+    <string name="archived">Archive</string>
     <string name="settings">Settings</string>
-
-    <!-- Menu Options -->
     <string name="share">Share</string>
-    <string name="filter">Filter</string>
     <string name="search">Search</string>
     <string name="delete">Delete</string>
     <string name="restore">Restore</string>
     <string name="archive">Archive</string>
     <string name="unarchive">Unarchive</string>
-    <string name="add_images">Add images</string>
-    <string name="delete_all">Delete all</string>
-    <string name="record_audio">Record audio</string>
-    <string name="set_reminder">Set reminder</string>
+    <string name="delete_all">Empty trash</string>
     <string name="change_color">Change color</string>
     <string name="make_a_copy">Make a copy</string>
     <string name="delete_forever">Delete forever</string>
-
-    <!-- Search -->
     <string name="previous">Previous</string>
     <string name="next">Next</string>
-
-    <!-- Pinning -->
+    <string name="no_results">No results</string>
     <string name="pin">Pin</string>
     <string name="unpin">Unpin</string>
     <string name="pinned">Pinned</string>
     <string name="others">Others</string>
-
-    <!-- Chooser dialog hints -->
     <string name="view_note">View note</string>
-
-    <!-- Dialogs -->
     <string name="save">Save</string>
     <string name="edit">Edit</string>
     <string name="cancel">Cancel</string>
-    <string name="continue_">Continue</string>
+    <string name="done">Done</string>
     <string name="open_link">Open link</string>
-    <string name="make_list">Make list</string>
-    <string name="take_note">Take note</string>
+    <string name="make_list">New list</string>
+    <string name="take_note">New note</string>
     <string name="add_label">Add label</string>
     <string name="export">Export</string>
     <string name="view_file">View file</string>
@@ -53,138 +40,191 @@
     <string name="label_exists">Label exists</string>
     <string name="delete_label">Delete label?</string>
     <string name="create_new">No labels yet. Create one?</string>
-    <string name="delete_all_notes">Delete all notes?</string>
-    <string name="delete_selected_notes">Delete selected notes?</string>
+    <string name="delete_all_notes">Empty the trash? The files are deleted forever.</string>
+    <string name="delete_selected_notes">Delete selected notes forever?</string>
     <string name="delete_note_forever">Delete note forever?</string>
-    <string name="your_notes_associated">Your notes attached to this label will not be deleted</string>
-
-    <!-- Lists and Notes -->
+    <string name="your_notes_associated">Your notes stay. The label is removed from their files.</string>
     <string name="note">Note</string>
     <string name="item">Item</string>
     <string name="date">Date</string>
     <string name="title">Title</string>
-    <string name="add_item">Add Item</string>
-    <string name="audio_recordings">Audio Recordings</string>
-    <string name="drag_handle">Drag Handle</string>
+    <string name="add_item">Add item</string>
+    <string name="drag_handle">Drag handle</string>
+    <string name="uncheck_all">Uncheck all</string>
+    <string name="delete_checked">Delete checked items</string>
     <string name="bold">Bold</string>
     <string name="link">Link</string>
     <string name="italic">Italic</string>
     <string name="strikethrough">Strikethrough</string>
-    <string name="clear_formatting">Clear formatting</string>
     <string name="monospace">Monospace</string>
-
-    <!-- Miscellaneous -->
     <string name="saved_to_device">Saved to device</string>
-    <string name="saved_to_notally">Saved to Notally</string>
-    <string name="empty_note">Empty note</string>
-    <string name="empty_list">Empty list</string>
     <string name="select_labels">Select labels</string>
-
-    <!-- Messages -->
     <string name="cant_open_link">Can’t open link</string>
     <string name="something_went_wrong">Something went wrong. Please try again.</string>
-    <string name="install_an_email">Install an email app to send feedback</string>
     <string name="install_a_browser">Install a browser to open this link</string>
-    <string name="cant_find_note">Can’t find note. It may have been deleted</string>
-
-    <!-- Settings Page -->
+    <string name="cant_find_note">Can’t find note. It may have been moved or deleted</string>
+    <string name="updated_from_folder">Updated with changes from the folder</string>
+    <string name="too_long">Note too long: the limit is 700 KB</string>
+    <string name="advanced">Advanced</string>
+    <string name="advanced_summary">Syncthing key, folder path, note previews</string>
+    <string name="advanced_close">Tap to close</string>
     <string name="appearance">Appearance</string>
-
     <string name="view">View</string>
     <string name="list">List</string>
     <string name="grid">Grid</string>
-
     <string name="theme">Theme</string>
     <string name="dark">Dark</string>
     <string name="light">Light</string>
     <string name="follow_system">Follow system</string>
-
     <string name="date_format">Date format</string>
     <string name="none">None</string>
-
     <string name="text_size">Text size</string>
     <string name="small">Small</string>
     <string name="medium">Medium</string>
     <string name="large">Large</string>
-
     <string name="content_density">Content density</string>
     <string name="max_items_to_display">Max items to display in list</string>
     <string name="max_lines_to_display">Max lines to display in note</string>
     <string name="max_lines_to_display_title">Max lines to display in title</string>
-
-    <!-- Backup -->
-    <string name="backup">Backup</string>
-    <string name="auto_backup">Auto backup</string>
-    <string name="tap_to_set_up">Tap to set up</string>
-    <string name="notes_will_be">Notes will be backed up to your phone’s internal storage everyday.\n\nThis may not work if you have power saving mode enabled</string>
-    <string name="choose_folder">Choose folder</string>
-    <string name="disable_auto_backup">Disable auto backup</string>
-    <string name="choose_another_folder">Choose another folder</string>
-    <string name="cant_find_folder">Can’t find folder. It may have been moved or deleted</string>
-    <string name="invalid_backup">Invalid backup</string>
-    <string name="imported_backup">Imported backup</string>
-    <string name="exporting_backup">Exporting backup</string>
-    <string name="importing_backup">Importing backup</string>
-    <string name="calculating">Calculating…</string>
-
-    <string name="export_backup">Export backup</string>
-    <string name="import_backup">Import backup</string>
-
     <string name="about">About</string>
+    <string name="about_text">Ortix Note %1$s\nBased on Notally 6.2 by OmGodse and contributors. Free software under the GNU GPL 3, with no warranty.</string>
+    <string name="origin">Notally, the original project</string>
+    <string name="contributors">Notally authors and translators</string>
+    <string name="license">GPL 3 license</string>
     <string name="libraries">Libraries</string>
-    <string name="rate">Rate this app</string>
-    <string name="send_feedback">Send feedback</string>
-
-    <string name="github" translatable="false">GitHub</string>
-
-    <!-- Widget -->
     <string name="single_note_or_list">Single note or list</string>
     <string name="select_note">Select note</string>
-
-    <!-- Images -->
-    <string name="count" translatable="false">%1$d / %2$d</string>
-    <string name="adding_images">Adding images</string>
-    <string name="deleting_images">Deleting images</string>
-    <string name="invalid_image">Invalid image</string>
-    <string name="error_while_renaming_image">Error while renaming image</string>
-    <string name="image_format_not_supported">Image format not supported</string>
-    <string name="delete_image_forever">Delete image forever?</string>
-    <string name="cant_load_image">Can’t load image. It may have been moved or deleted</string>
-    <string name="unknown_name">Unknown name</string>
-    <string name="unknown_error">Unknown error</string>
-    <string name="insert_an_sd_card_images">Insert an SD card to add images</string>
-
-    <plurals name="cant_add_images">
-        <item quantity="one">Can’t add %d image</item>
-        <item quantity="other">Can’t add %d images</item>
+    <string name="quick_note">Quick note</string>
+    <string name="preview_title">Groceries</string>
+    <string name="preview_1">Milk</string>
+    <string name="preview_2">Bread</string>
+    <string name="preview_3">Apples</string>
+    <string name="dictate">Dictate</string>
+    <string name="listening">Listening…</string>
+    <string name="dictation_local">Your voice stays on the phone.</string>
+    <string name="nothing_heard">Nothing heard</string>
+    <string name="dictation_failed">The phone’s speech recognition is not responding</string>
+    <string name="dictation_needs_mic">Dictation needs the microphone permission</string>
+    <string name="notes_folder">Notes folder</string>
+    <string name="no_folder">None: notes are only in this app</string>
+    <string name="folder_gone">%1$s\nNot reachable: moved, deleted or permission lost</string>
+    <string name="folder_gone_short">The folder is not reachable.</string>
+    <string name="folder_read_only">%1$s\nRead-only until you change a note</string>
+    <string name="choose_folder">Choose folder</string>
+    <string name="choose_folder_help">Each note becomes a Markdown file in the folder you choose. It can be a Syncthing folder or be inside an Obsidian vault. If it already has files, the app only reads them until you change a note.</string>
+    <string name="choose">Choose</string>
+    <string name="no_picker">This phone has no folder picker</string>
+    <string name="folder_refused">This folder can’t be used</string>
+    <string name="folder_linked">Folder linked</string>
+    <string name="folder_read_only_toast">Folder linked read-only: it already has files</string>
+    <string name="banner_no_folder_empty">Choose where to keep notes as files.</string>
+    <string name="banner_no_folder">Notes are only in this app, not in a folder yet.</string>
+    <string name="banner_gone">The folder is not reachable. Changes stay on the phone and will be written when it is back.</string>
+    <string name="banner_read_only">Folder is read-only until you change a note.</string>
+    <string name="decide">Decide</string>
+    <string name="view_">View</string>
+    <string name="write_now">Write now</string>
+    <string name="missing_title">What about the missing notes?</string>
+    <string name="missing_text">All note files have disappeared from the folder. Their text is still here. If you deleted them, remove them here too; otherwise the app can write them again.</string>
+    <string name="missing_rewrite">Write again</string>
+    <string name="missing_drop">Remove</string>
+    <string name="problem_too_big">The file is over 700 KB: it is not opened here, to avoid damaging it.</string>
+    <string name="problem_not_text">The file is not UTF-8 text: it is not opened here, to avoid damaging it.</string>
+    <string name="problem_too_big_short">Too big to open here</string>
+    <string name="problem_not_text_short">Not UTF-8 text</string>
+    <string name="open_with">Open with…</string>
+    <string name="has_copies">Two versions to compare</string>
+    <string name="note_has_copies">There is another version of this note. Tap to compare.</string>
+    <string name="conflicts">Conflicting versions</string>
+    <string name="no_conflicts">No conflicts</string>
+    <string name="version_main">Note</string>
+    <string name="version_copy">Conflict copy</string>
+    <string name="conflict_can_merge">The two versions can be merged without losing lines. The app did not do it by itself because you never changed this note here.</string>
+    <string name="conflict_doubt">The two versions contradict each other. You choose: the version you leave goes to the trash.</string>
+    <string name="conflict_merge">Merge</string>
+    <string name="conflict_keep_main">Keep the note</string>
+    <string name="conflict_keep_copy">Keep the copy</string>
+    <string name="conflict_both">Put everything in one note</string>
+    <string name="conflict_separate">Keep as two notes</string>
+    <string name="copy_path">Copy path</string>
+    <string name="path_copied">Path copied: %1$s</string>
+    <string name="st_none">Not linked</string>
+    <string name="st_linked">Linked to Syncthing</string>
+    <string name="st_syncing">Syncing</string>
+    <string name="st_updated">Up to date on</string>
+    <string name="st_off">Syncthing is off or not reachable</string>
+    <string name="st_checking">Checking…</string>
+    <string name="st_ignored">If the other device ignores a file, Syncthing does not report it: the file may be missing there.</string>
+    <string name="st_missing_one">1 item missing</string>
+    <string name="st_missing_many">%1$d items missing</string>
+    <string name="st_wrong_key">Syncthing does not accept the key. Copy it again: it changes if Syncthing is reinstalled.</string>
+    <string name="st_new_certificate">Syncthing shows a different certificate, so the key was not sent. If you reinstalled it, enter the key again.</string>
+    <string name="st_unknown_marker">Syncthing is running but does not have this folder: the marker may be left from an earlier link.</string>
+    <string name="st_unknown">Syncthing is running but does not have this folder.</string>
+    <string name="st_paused">This folder is paused in Syncthing.</string>
+    <string name="st_alone">In Syncthing it is not shared with any other device.</string>
+    <string name="st_error">Syncthing reports an error on this folder: %1$s</string>
+    <string name="st_not_accepted">has not accepted the folder yet</string>
+    <string name="st_device_paused">folder paused</string>
+    <string name="st_has_all">has everything, not connected now</string>
+    <string name="st_offline_missing_one">not connected, 1 item missing</string>
+    <string name="st_offline_missing">not connected, %1$d items missing</string>
+    <string name="st_never_connected">not connected yet</string>
+    <string name="st_here_missing_one">On this phone: 1 item missing</string>
+    <string name="st_here_missing">On this phone: %1$d items missing</string>
+    <string name="st_receive_only">This folder is receive-only in Syncthing: changes made here are not sent.</string>
+    <string name="st_unknown_files">Syncthing does not know the latest version of some files: they may be excluded by a filter, or the folder has not been scanned yet.</string>
+    <string name="st_reading">Syncthing has yet to read the latest changes.</string>
+    <string name="st_marker_here">The folder has the Syncthing marker%1$s. It means it was added to Syncthing on this phone, not that Syncthing is running or that data has arrived elsewhere.</string>
+    <string name="st_marker_above">A parent folder has the Syncthing marker%1$s. It means it was added to Syncthing on this phone, not that Syncthing is running or that data has arrived elsewhere.</string>
+    <string name="st_needs_key">The key is needed to know that, under “Advanced”.</string>
+    <string name="st_versions">Syncthing keeps previous file versions here.</string>
+    <string name="st_incoming">Incoming files: %1$d.</string>
+    <string name="st_help_off">Open Syncthing and check that it is running: it may have stopped because of its run conditions, such as battery or Wi-Fi. Notes work anyway. If you moved to Ortix, under “Advanced” tap “Forget the key”.</string>
+    <string name="st_help_ortix_install">Syncthing is inside the Ortix app, and this folder does not have its marker yet. Ortix is in Italian.\n1. Install the Ortix app and open it.</string>
+    <string name="st_help_ortix_open">Syncthing is inside the Ortix app, and this folder does not have its marker yet. Ortix is in Italian.\n1. Open the Ortix app.</string>
+    <string name="st_help_ortix_steps">2. In Ortix open “Sincronizzazione”. The first time tap “Avvia Syncthing in Ortix”, then “Aggiungi dispositivo”.\n3. Tap “Cartelle delle app Ortix”. Under Ortix Note tap “Cambia cartella” and choose the notes folder. If Ortix Note is already under “Pronte”, tap “Togli” first.\n4. Tick only the apps you want, choose the device and tap “Prepara”.\n5. Accept the folder on the other device. The status is shown in Ortix.</string>
+    <string name="st_help_external">Or, with an external Syncthing: open “Advanced”, tap “Copy path” and add a folder with that path there. Do not use two Syncthing apps on the same folder.</string>
+    <string name="st_state_in_ortix">With Ortix the status is shown in Ortix, under “Sincronizzazione”. With an external Syncthing the key is needed, under “Advanced”.</string>
+    <string name="st_help_above">If you shared a parent folder, Android may hide it: in that case the key is needed, under “Advanced”.</string>
+    <string name="st_no_folder">Choose the notes folder first.</string>
+    <string name="st_open_ortix">Open Ortix</string>
+    <string name="st_open_app">Open Syncthing-Fork</string>
+    <string name="st_check">Check again</string>
+    <string name="st_enter_key">Enter the key (optional)</string>
+    <string name="st_forget">Forget the key</string>
+    <string name="st_forget_title">Forget the key?</string>
+    <string name="st_forget_text">The app will no longer ask Syncthing for confirmation. Folder and notes stay as they are.</string>
+    <string name="st_key_title">Syncthing key</string>
+    <string name="st_key_help">Every Syncthing has its own key. In Syncthing-Fork, with Syncthing running:\nSettings → Syncthing options → API key. A tap copies it.</string>
+    <string name="st_key_hint">API key</string>
+    <string name="st_port">Port</string>
+    <string name="st_key_privacy">It stays encrypted on this phone and is only used to read the status from Syncthing, here on the phone.</string>
+    <string name="st_paste">Paste</string>
+    <string name="st_from_export">Read it from an export</string>
+    <string name="st_export_title">Read the key from an export?</string>
+    <string name="st_export_text">Choose the file exported by Syncthing-Fork (config.zip, without password). The app only reads the API key. The file also has Syncthing’s private keys: you should delete it afterwards.</string>
+    <string name="st_export_no_key">No readable key in this file. If the export has a password, copy the key from Syncthing.</string>
+    <string name="st_link">Link</string>
+    <string name="st_key_saved">Key accepted and saved encrypted on this phone</string>
+    <string name="st_not_a_key">It does not look like an API key: copy it again from Syncthing.</string>
+    <string name="st_key_refused">Syncthing does not accept this key. Copy it again.</string>
+    <string name="st_unreachable">Syncthing is off or not reachable. Open it, check that it is running and try again.</string>
+    <string name="st_cannot_encrypt">The phone cannot encrypt the key, so it was not saved.</string>
+    <plurals name="banner_missing">
+        <item quantity="one">%d note has disappeared from the folder.</item>
+        <item quantity="other">All %d notes have disappeared from the folder.</item>
     </plurals>
-
-    <!-- Audio -->
-    <string name="play">Play</string>
-    <string name="stop">Stop</string>
-    <string name="start">Start</string>
-    <string name="pause">Pause</string>
-    <string name="resume">Resume</string>
-    <string name="paused">Paused</string>
-    <string name="recording">Recording…</string>
-    <string name="ready_to_record">Ready to record</string>
-    <string name="discard">Discard</string>
-    <string name="save_recording">Save recording?</string>
-    <string name="delete_audio_recording_forever">Delete audio recording forever?</string>
-    <string name="tap_for_more_options">Tap for more options</string>
-    <string name="to_record_audio">To record audio, allow Notally access to your microphone. Tap Settings > Permissions and turn Microphone on</string>
-    <string name="please_grant_notally_audio">Please grant Notally the permission to record audio. Recordings never leave your device</string>
-    <string name="insert_an_sd_card_audio">Insert an SD card to record audio</string>
-    <string name="something_went_wrong_audio">Something went wrong. The audio recording may have been moved or deleted.\n\nError : (%1$d, %2$d)</string>
-
-    <!-- Reminder -->
-    <string name="time">Time</string>
-    <string name="select_frequency">Select frequency</string>
-    <string name="does_not_repeat">Does not repeat</string>
-    <string name="daily">Daily</string>
-    <string name="monthly">Monthly</string>
-    <string name="repeats_daily">%1$s, Repeats daily</string>
-    <string name="repeats_monthly">%1$s, Repeats monthly</string>
-    <string name="please_grant_notally_notification">Please grant Notally the permission to send notifications</string>
-    <string name="please_grant_notally_alarm">Please grant Notally the permission to set alarms</string>
+    <plurals name="banner_conflicts">
+        <item quantity="one">One note has two versions.</item>
+        <item quantity="other">%d notes have several versions.</item>
+    </plurals>
+    <plurals name="banner_only_here">
+        <item quantity="one">Folder is read-only. %d note is only on the phone.</item>
+        <item quantity="other">Folder is read-only. %d notes are only on the phone.</item>
+    </plurals>
+    <plurals name="banner_waiting">
+        <item quantity="one">%d note still to be written to the folder.</item>
+        <item quantity="other">%d notes still to be written to the folder.</item>
+    </plurals>
 </resources>

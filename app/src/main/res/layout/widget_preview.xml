@@ -11,14 +11,14 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:paddingBottom="16dp"
-        android:text="Taylor’s albums"
+        android:text="@string/preview_title"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="16dp"
-        android:text="Sun 4 June 2023"
+        android:text="25/12/2026"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="#99000000" />
 
@@ -27,40 +27,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="6dp"
-        android:text="1989" />
+        android:text="@string/preview_1" />
 
     <TextView
         style="@style/WidgetPreview.ListItem"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="6dp"
-        android:text="Reputation" />
+        android:text="@string/preview_2" />
 
     <TextView
         style="@style/WidgetPreview.ListItem"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="6dp"
-        android:text="Lover" />
-
-    <TextView
-        style="@style/WidgetPreview.ListItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="6dp"
-        android:text="Folklore" />
-
-    <TextView
-        style="@style/WidgetPreview.ListItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="6dp"
-        android:text="Evermore" />
-
-    <TextView
-        style="@style/WidgetPreview.ListItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Midnights" />
+        android:text="@string/preview_3" />
 
 </LinearLayout>

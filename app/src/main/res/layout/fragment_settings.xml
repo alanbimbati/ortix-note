@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="?attr/colorSurface"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -7,6 +8,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
+
+        <include
+            android:id="@+id/FolderSection"
+            layout="@layout/section_folder" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?android:attr/listDivider" />
 
         <TextView
             style="@style/PreferenceHeader"
@@ -35,52 +45,62 @@
             android:layout_height="1dp"
             android:background="?android:attr/listDivider" />
 
-        <TextView
-            style="@style/PreferenceHeader"
+        <LinearLayout
+            android:id="@+id/Advanced"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/content_density" />
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <include
-            android:id="@+id/MaxTitle"
-            layout="@layout/preference_seekbar" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/advanced"
+                android:textAppearance="?attr/textAppearanceBody1" />
 
-        <include
-            android:id="@+id/MaxItems"
-            layout="@layout/preference_seekbar" />
+            <TextView
+                android:id="@+id/AdvancedValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/advanced_summary"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textColor="?attr/colorControlNormal" />
 
-        <include
-            android:id="@+id/MaxLines"
-            layout="@layout/preference_seekbar" />
+        </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="?android:attr/listDivider" />
-
-        <TextView
-            style="@style/PreferenceHeader"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/backup" />
-
-        <include
-            android:id="@+id/AutoBackup"
-            layout="@layout/preference" />
-
-        <TextView
-            android:id="@+id/ImportBackup"
-            style="@style/Preference"
+        <LinearLayout
+            android:id="@+id/AdvancedContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/import_backup" />
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <TextView
-            android:id="@+id/ExportBackup"
-            style="@style/Preference"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/export_backup" />
+            <include
+                android:id="@+id/FolderAdvanced"
+                layout="@layout/section_folder_advanced" />
+
+            <TextView
+                style="@style/PreferenceHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/content_density" />
+
+            <include
+                android:id="@+id/MaxTitle"
+                layout="@layout/preference_seekbar" />
+
+            <include
+                android:id="@+id/MaxItems"
+                layout="@layout/preference_seekbar" />
+
+            <include
+                android:id="@+id/MaxLines"
+                layout="@layout/preference_seekbar" />
+
+        </LinearLayout>
 
         <View
             android:layout_width="match_parent"
@@ -94,11 +114,35 @@
             android:text="@string/about" />
 
         <TextView
-            android:id="@+id/GitHub"
+            android:id="@+id/Version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:textAppearance="?attr/textAppearanceBody2" />
+
+        <TextView
+            android:id="@+id/Origin"
             style="@style/Preference"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/github" />
+            android:text="@string/origin" />
+
+        <TextView
+            android:id="@+id/Contributors"
+            style="@style/Preference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/contributors" />
+
+        <TextView
+            android:id="@+id/License"
+            style="@style/Preference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/license" />
 
         <TextView
             android:id="@+id/Libraries"
@@ -106,20 +150,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/libraries" />
-
-        <TextView
-            android:id="@+id/Rate"
-            style="@style/Preference"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/rate" />
-
-        <TextView
-            android:id="@+id/SendFeedback"
-            style="@style/Preference"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/send_feedback" />
 
     </LinearLayout>
 

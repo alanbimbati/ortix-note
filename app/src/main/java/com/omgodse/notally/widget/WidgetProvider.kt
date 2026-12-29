@@ -14,16 +14,24 @@ import com.omgodse.notally.activities.TakeNote
 import com.omgodse.notally.miscellaneous.Constants
 import com.omgodse.notally.miscellaneous.Operations
 import com.omgodse.notally.preferences.Preferences
-import com.omgodse.notally.room.NotallyDatabase
-import kotlinx.coroutines.DelicateCoroutinesApi
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import it.ortix.note.Repo
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 class WidgetProvider : AppWidgetProvider() {
 
-    @OptIn(DelicateCoroutinesApi::class)
+    /** Il sistema concede pochi secondi: il salvataggio nel database avviene subito, il file segue. */
+    private fun background(work: suspend () -> Unit) {
+        val pendingResult = goAsync()
+        Repo.main.launch {
+            try {
+                withTimeoutOrNull(8000) { work() }
+            } finally {
+                pendingResult.finish()
+            }
+        }
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
 
@@ -39,20 +47,9 @@ class WidgetProvider : AppWidgetProvider() {
             ACTION_CHECKED_CHANGED -> {
                 val noteId = intent.getLongExtra(Constants.SelectedBaseNote, 0)
                 val position = intent.getIntExtra(EXTRA_POSITION, 0)
+                val body = intent.getStringExtra(EXTRA_BODY)
                 val checked = intent.getBooleanExtra(RemoteViews.EXTRA_CHECKED, false)
-
-                val database = NotallyDatabase.getDatabase(context.applicationContext as Application)
-                val pendingResult = goAsync()
-                GlobalScope.launch {
-                    withContext(Dispatchers.IO) {
-                        try {
-                            database.getBaseNoteDao().updateChecked(noteId, position, checked)
-                        } finally {
-                            updateWidgets(context, longArrayOf(noteId))
-                            pendingResult.finish()
-                        }
-                    }
-                }
+                if (body != null) background { Repo.check(noteId, position, body, checked) }
             }
         }
     }
@@ -91,6 +88,8 @@ class WidgetProvider : AppWidgetProvider() {
             val noteId = preferences.getWidgetData(id)
             updateWidget(context, appWidgetManager, id, noteId)
         }
+        // Ogni tanto il sistema chiama qui: è l'occasione per vedere le modifiche arrivate con l'app chiusa.
+        background { Repo.scan() }
     }
 
     companion object {
@@ -148,6 +147,7 @@ class WidgetProvider : AppWidgetProvider() {
         const val ACTION_OPEN_LIST = "com.omgodse.notally.ACTION_OPEN_LIST"
 
         const val ACTION_CHECKED_CHANGED = "com.omgodse.notally.ACTION_CHECKED_CHANGED"
+        const val EXTRA_BODY = "it.ortix.note.EXTRA_BODY"
         const val EXTRA_POSITION = "com.omgodse.notally.EXTRA_POSITION"
     }
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/CopyPath"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/copy_path"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/Check"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/st_check"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/AddKey"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/st_enter_key"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/ForgetKey"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/st_forget"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+</LinearLayout>

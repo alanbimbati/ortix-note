@@ -1,77 +1,93 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
-    id 'kotlin-parcelize'
     id 'com.google.devtools.ksp'
 }
 
+// Chiave e password stanno fuori dal repo: ~/.config/ortix-note/signing.properties
+def signing = new Properties()
+def signingFile = new File(System.getProperty("user.home"), ".config/ortix-note/signing.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
 android {
+    // Il codice di Notally resta nel suo pacchetto; quello nuovo sta in it.ortix.note.
+    namespace = 'com.omgodse.notally'
     compileSdk = 36
-    namespace 'com.omgodse.notally'
 
     defaultConfig {
-        applicationId 'com.omgodse.notally'
-        minSdk 21
-        targetSdk 35
-        versionCode 57
-        versionName "6.2"
-        resourceConfigurations += ['en', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fr', 'hu', 'in', 'it', 'ja', 'ko', 'my', 'nb', 'nl', 'nn', 'pl', 'pt-rBR', 'pt-rPT', 'ro', 'ru', 'sk', 'sl', 'sv', 'tl', 'tr', 'uk', 'vi', 'zh-rCN']
+        applicationId = 'it.ortix.note'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 3
+        versionName = "0.2.0"
         vectorDrawables.generatedDensities = []
     }
 
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
+    signingConfigs {
+        if (!signing.isEmpty()) {
+            release {
+                storeFile = file(signing.getProperty("storeFile"))
+                storePassword = signing.getProperty("storePassword")
+                keyAlias = signing.getProperty("keyAlias")
+                keyPassword = signing.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix ".debug"
+            applicationIdSuffix = ".debug"
         }
         release {
-            crunchPngs false
-            minifyEnabled true
-            shrinkResources true
+            crunchPngs = false
+            minifyEnabled = true
+            shrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_21
-        targetCompatibility JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-
 
     buildFeatures {
-        viewBinding true
-        buildConfig true
-    }
-
-    packagingOptions.resources {
-        excludes += ["DebugProbesKt.bin", "META-INF/**.version", "kotlin/**.kotlin_builtins", "kotlin-tooling-metadata.json"]
+        viewBinding = true
+        buildConfig = true
     }
 
     androidResources {
+        localeFilters += ['en', 'it']
         generateLocaleConfig = true
+    }
+
+    // Blocco di metadati cifrato per Google Play: qui non serve.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging.resources {
+        excludes += ["DebugProbesKt.bin", "META-INF/**.version", "kotlin/**.kotlin_builtins", "kotlin-tooling-metadata.json"]
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
-    final def navVersion = "2.3.5"
-    final def roomVersion = "2.7.0"
+    def navVersion = "2.3.5"
+    def roomVersion = "2.8.4"
 
     ksp "androidx.room:room-compiler:$roomVersion"
-    implementation "androidx.room:room-ktx:$roomVersion"
     implementation "androidx.room:room-runtime:$roomVersion"
-
-    implementation "androidx.work:work-runtime:2.9.0"
 
     implementation "androidx.navigation:navigation-ui-ktx:$navVersion"
     implementation "androidx.navigation:navigation-fragment-ktx:$navVersion"
-
-    implementation "org.ocpsoft.prettytime:prettytime:4.0.6.Final"
+    implementation "androidx.fragment:fragment-ktx:1.3.6"
     implementation "com.google.android.material:material:1.4.0"
 
-    implementation "com.github.bumptech.glide:glide:4.15.1"
-    implementation "com.github.rambler-digital-solutions:swipe-layout-android:1.0.17"
-    implementation "com.davemorrissey.labs:subsampling-scale-image-view-androidx:3.10.0"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
 }

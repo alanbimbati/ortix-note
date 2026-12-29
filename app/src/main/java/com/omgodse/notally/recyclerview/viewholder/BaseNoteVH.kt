@@ -1,6 +1,6 @@
 package com.omgodse.notally.recyclerview.viewholder
 
-import android.graphics.drawable.Drawable
+import android.text.format.DateUtils
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
@@ -8,30 +8,18 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.load.DataSource
-import com.bumptech.glide.load.engine.DiskCacheStrategy
-import com.bumptech.glide.load.engine.GlideException
-import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
-import com.bumptech.glide.request.RequestListener
-import com.bumptech.glide.request.target.Target
 import com.omgodse.notally.R
 import com.omgodse.notally.databinding.RecyclerBaseNoteBinding
 import com.omgodse.notally.miscellaneous.Operations
-import com.omgodse.notally.miscellaneous.applySpans
 import com.omgodse.notally.preferences.DateFormat
 import com.omgodse.notally.preferences.TextSize
 import com.omgodse.notally.recyclerview.ItemListener
 import com.omgodse.notally.room.BaseNote
 import com.omgodse.notally.room.Color
-import com.omgodse.notally.room.Frequency
-import com.omgodse.notally.room.Image
 import com.omgodse.notally.room.ListItem
-import com.omgodse.notally.room.Reminder
-import com.omgodse.notally.room.SpanRepresentation
 import com.omgodse.notally.room.Type
-import org.ocpsoft.prettytime.PrettyTime
-import java.io.File
+import it.ortix.note.core.Problem
+import it.ortix.note.ui.Markdown
 import java.util.Date
 
 class BaseNoteVH(
@@ -42,9 +30,7 @@ class BaseNoteVH(
     maxLines: Int,
     maxTitle: Int,
     listener: ItemListener,
-    private val prettyTime: PrettyTime,
-    private val fullFormat: java.text.DateFormat,
-    private val shortFormat: java.text.DateFormat
+    private val fullFormat: java.text.DateFormat
 ) : RecyclerView.ViewHolder(binding.root) {
 
     val bodySize = TextSize.getDisplayBodySize(textSize)
@@ -53,7 +39,7 @@ class BaseNoteVH(
         binding.Title.setTextSize(TypedValue.COMPLEX_UNIT_SP, TextSize.getDisplayTitleSize(textSize))
         binding.Date.setTextSize(TypedValue.COMPLEX_UNIT_SP, bodySize)
         binding.Note.setTextSize(TypedValue.COMPLEX_UNIT_SP, bodySize)
-        binding.Reminder.setTextSize(TypedValue.COMPLEX_UNIT_SP, bodySize)
+        binding.Info.setTextSize(TypedValue.COMPLEX_UNIT_SP, bodySize)
 
         binding.LinearLayout.children.forEach { view ->
             view as TextView
@@ -77,38 +63,35 @@ class BaseNoteVH(
         binding.root.isChecked = checked
     }
 
-    fun bind(baseNote: BaseNote, mediaRoot: File?, checked: Boolean) {
+    fun bind(baseNote: BaseNote, checked: Boolean) {
         updateCheck(checked)
 
         when (baseNote.type) {
-            Type.NOTE -> bindNote(baseNote.body, baseNote.spans)
-            Type.LIST -> bindList(baseNote.items)
+            Type.NOTE -> bindNote(baseNote.body)
+            Type.LIST -> bindList(baseNote.items, baseNote.count)
         }
 
         setDate(baseNote.timestamp)
         setColor(baseNote.color)
-        setImages(baseNote.images, mediaRoot)
-        setReminder(baseNote.reminder)
+        setInfo(baseNote)
 
         binding.Title.text = baseNote.title
-        binding.Title.isVisible = baseNote.title.isNotEmpty()
+        // Una nota senza titolo prende il nome dalla prima riga: inutile ripeterla.
+        val first = baseNote.body.lineSequence().first().trimStart('#', ' ')
+        binding.Title.isVisible = baseNote.title.isNotEmpty() && (baseNote.type == Type.LIST || !first.startsWith(baseNote.title))
 
         Operations.bindLabels(binding.LabelGroup, baseNote.labels, bodySize)
 
-        if (isEmpty(baseNote)) {
-            binding.Title.setText(getEmptyMessage(baseNote))
-            binding.Title.visibility = View.VISIBLE
-        }
     }
 
-    private fun bindNote(body: String, spans: List<SpanRepresentation>) {
+    private fun bindNote(body: String) {
         binding.LinearLayout.visibility = View.GONE
 
-        binding.Note.text = body.applySpans(spans)
+        binding.Note.text = Markdown.plain(body)
         binding.Note.isVisible = body.isNotEmpty()
     }
 
-    private fun bindList(items: List<ListItem>) {
+    private fun bindList(items: List<ListItem>, count: Int) {
         binding.Note.visibility = View.GONE
 
         if (items.isEmpty()) {
@@ -129,9 +112,9 @@ class BaseNoteVH(
                 }
             }
 
-            if (items.size > maxItems) {
+            if (count > maxItems) {
                 binding.ItemsRemaining.visibility = View.VISIBLE
-                binding.ItemsRemaining.text = (items.size - maxItems).toString()
+                binding.ItemsRemaining.text = (count - maxItems).toString()
             } else binding.ItemsRemaining.visibility = View.GONE
         }
     }
@@ -142,7 +125,7 @@ class BaseNoteVH(
             binding.Date.visibility = View.VISIBLE
             val date = Date(timestamp)
             when (dateFormat) {
-                DateFormat.relative -> binding.Date.text = prettyTime.format(date)
+                DateFormat.relative -> binding.Date.text = DateUtils.getRelativeTimeSpanString(timestamp, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
                 DateFormat.absolute -> binding.Date.text = fullFormat.format(date)
             }
         } else binding.Date.visibility = View.GONE
@@ -162,75 +145,20 @@ class BaseNoteVH(
         }
     }
 
-    private fun setImages(images: List<Image>, mediaRoot: File?) {
-        if (images.isNotEmpty()) {
-            binding.ImageView.visibility = View.VISIBLE
-            binding.Message.visibility = View.GONE
-
-            val image = images[0]
-            val file = if (mediaRoot != null) File(mediaRoot, image.name) else null
-
-            Glide.with(binding.ImageView)
-                .load(file)
-                .centerCrop()
-                .transition(DrawableTransitionOptions.withCrossFade())
-                .diskCacheStrategy(DiskCacheStrategy.NONE)
-                .listener(object : RequestListener<Drawable> {
-
-                    override fun onLoadFailed(
-                        e: GlideException?,
-                        model: Any?,
-                        target: Target<Drawable>?,
-                        isFirstResource: Boolean
-                    ): Boolean {
-                        binding.Message.visibility = View.VISIBLE
-                        return false
-                    }
-
-                    override fun onResourceReady(
-                        resource: Drawable?,
-                        model: Any?,
-                        target: Target<Drawable>?,
-                        dataSource: DataSource?,
-                        isFirstResource: Boolean
-                    ): Boolean {
-                        return false
-                    }
-                })
-                .into(binding.ImageView)
-        } else {
-            binding.ImageView.visibility = View.GONE
-            binding.Message.visibility = View.GONE
-            Glide.with(binding.ImageView).clear(binding.ImageView)
-        }
-    }
-
-    private fun setReminder(reminder: Reminder?) {
-        if (reminder != null) {
-            val date = shortFormat.format(reminder.timestamp)
-            val context = binding.root.context
-            binding.Reminder.text = when (reminder.frequency) {
-                Frequency.ONCE -> date
-                Frequency.DAILY -> context.getString(R.string.repeats_daily, date)
-                Frequency.MONTHLY -> context.getString(R.string.repeats_monthly, date)
-            }
-            binding.Reminder.visibility = View.VISIBLE
-        } else binding.Reminder.visibility = View.GONE
-    }
-
-
-    private fun isEmpty(baseNote: BaseNote): Boolean {
-        return when (baseNote.type) {
-            Type.NOTE -> baseNote.title.isBlank() && baseNote.body.isBlank() && baseNote.images.isEmpty()
-            Type.LIST -> baseNote.title.isBlank() && baseNote.items.isEmpty() && baseNote.images.isEmpty()
-        }
-    }
-
-    private fun getEmptyMessage(baseNote: BaseNote): Int {
-        return when (baseNote.type) {
-            Type.NOTE -> R.string.empty_note
-            Type.LIST -> R.string.empty_list
-        }
+    /** Sottocartella, copie in conflitto, file che qui non si apre. */
+    private fun setInfo(baseNote: BaseNote) {
+        val context = binding.root.context
+        val info = listOfNotNull(
+            when (baseNote.problem) {
+                Problem.NONE -> null
+                Problem.TOO_BIG -> context.getString(R.string.problem_too_big_short)
+                Problem.NOT_TEXT -> context.getString(R.string.problem_not_text_short)
+            },
+            context.getString(R.string.has_copies).takeIf { baseNote.copies > 0 },
+            baseNote.place.ifEmpty { null },
+        )
+        binding.Info.isVisible = info.isNotEmpty()
+        binding.Info.text = info.joinToString(" · ")
     }
 
     private fun handleChecked(textView: TextView, checked: Boolean) {

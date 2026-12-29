@@ -27,16 +27,16 @@ class MakeListVH(
         }
 
         binding.EditText.doAfterTextChanged { text ->
-            listener.textChanged(adapterPosition, requireNotNull(text).trim().toString())
+            if (adapterPosition != -1) listener.textChanged(adapterPosition, requireNotNull(text).trim().toString())
         }
 
         binding.Delete.setOnClickListener {
-            listener.delete(adapterPosition)
+            if (adapterPosition != -1) listener.delete(adapterPosition)
         }
 
         binding.CheckBox.setOnCheckedChangeListener { _, isChecked ->
             binding.EditText.isEnabled = !isChecked
-            listener.checkedChanged(adapterPosition, isChecked)
+            if (adapterPosition != -1) listener.checkedChanged(adapterPosition, isChecked)
         }
 
         binding.DragHandle.setOnTouchListener { _, event ->
@@ -48,7 +48,6 @@ class MakeListVH(
     }
 
     fun bind(item: ListItem) {
-        binding.root.reset()
         binding.EditText.setText(item.body)
         binding.CheckBox.isChecked = item.checked
     }

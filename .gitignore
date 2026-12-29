@@ -12,3 +12,6 @@
 /captures
 .externalNativeBuild
 .cxx
+/consegna/
+__pycache__/
+/.kotlin/

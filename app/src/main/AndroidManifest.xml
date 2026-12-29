@@ -7,22 +7,36 @@
         android:name="android.permission.ACCESS_NETWORK_STATE"
         tools:node="remove" />
 
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- INTERNET serve solo a parlare con Syncthing su questo stesso telefono (127.0.0.1), e solo se si inserisce la chiave:
+         Android non ha un permesso separato. Il traffico è limitato in StClient e in xml/network.xml. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Solo per la dettatura con il riconoscimento del telefono, senza rete. Chiesto al primo tocco sul tasto. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <package android:name="it.ortix.file" />
+        <package android:name="com.github.catfriend1.syncthingfork" />
+        <package android:name="com.github.catfriend1.syncthingandroid" />
+        <package android:name="com.nutomic.syncthingandroid" />
+    </queries>
 
     <application
         android:name=".NotallyApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:appCategory="productivity"
-        android:dataExtractionRules="@xml/data_rules"
-        android:fullBackupContent="@xml/backup_content"
-        android:icon="@mipmap/notally"
+        android:dataExtractionRules="@xml/no_backup"
+        android:enableOnBackInvokedCallback="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/notally_round"
+        android:networkSecurityConfig="@xml/network"
+        android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
         <provider
@@ -70,15 +84,9 @@
 
         </activity>
 
-        <activity android:name=".activities.ViewImage" />
-
         <activity android:name=".activities.SelectLabels" />
 
-        <activity
-            android:name=".activities.RecordAudio"
-            android:launchMode="singleTask" />
-
-        <activity android:name=".activities.PlayAudio" />
+        <activity android:name="it.ortix.note.ui.Conflicts" />
 
         <activity
             android:name=".activities.ConfigureWidget"
@@ -106,29 +114,36 @@
         </receiver>
 
         <receiver
-            android:name=".ReminderReceiver"
-            android:exported="false">
+            android:name="it.ortix.note.ui.QuickWidget"
+            android:exported="false"
+            android:label="@string/quick_note">
 
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick" />
 
         </receiver>
 
         <service
+            android:name="it.ortix.note.ui.QuickTile"
+            android:exported="true"
+            android:icon="@drawable/edit"
+            android:label="@string/quick_note"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+
+        </service>
+
+        <service
             android:name=".widget.WidgetService"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
-
-        <service
-            android:name=".AttachmentDeleteService"
-            android:foregroundServiceType="dataSync" />
-
-        <service
-            android:name=".audio.AudioRecordService"
-            android:foregroundServiceType="microphone" />
-
-        <service android:name=".audio.AudioPlayService" />
 
     </application>
 
