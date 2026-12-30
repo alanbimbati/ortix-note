@@ -16,7 +16,7 @@ Grazie a loro: l'interfaccia e gran parte del codice sono i loro. Questa è una 
 - Widget con una nota o una lista da spuntare, widget e tasto rapido per una nuova nota.
 - Dettatura solo se il telefono riconosce la voce senza rete.
 - Stato di Syncthing: riconosce la cartella; con la chiave, facoltativa, dice se è arrivata agli altri dispositivi.
-- Italiano e inglese, tema chiaro e scuro, Android 8 o successivo.
+- Italiano e inglese, tema chiaro e scuro, Android 7.1 o successivo.
 
 ## Permessi
 

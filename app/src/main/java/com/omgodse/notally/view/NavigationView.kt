@@ -1,6 +1,7 @@
 package com.omgodse.notally.view
 
 import android.content.Context
+import android.os.Build
 import android.util.AttributeSet
 import android.view.WindowInsets
 import android.widget.LinearLayout
@@ -36,6 +37,13 @@ class NavigationView(context: Context, attrs: AttributeSet) : MaterialCardView(c
     }
 
     override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
+        // getInsets esiste da Android 11: prima restano i margini di sistema di sempre.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            @Suppress("DEPRECATION")
+            linearLayout.setPadding(0, insets.systemWindowInsetTop, 0, 0)
+            @Suppress("DEPRECATION")
+            return insets.consumeSystemWindowInsets()
+        }
         val systemBars = insets.getInsets(WindowInsets.Type.systemBars())
         linearLayout.setPadding(0, systemBars.top, 0, 0)
         return WindowInsets.CONSUMED

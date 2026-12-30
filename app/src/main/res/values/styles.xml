@@ -24,11 +24,12 @@
         <item name="materialAlertDialogTheme">@style/AlertDialog</item>
     </style>
 
-    <style name="AppTheme" parent="Base.AppTheme">
+    <!-- Barra di navigazione chiara solo da Android 8.1 (values-v27): prima i tasti restano bianchi, quindi fondo nero. -->
+    <style name="NavBar.AppTheme" parent="Base.AppTheme" />
+
+    <style name="AppTheme" parent="NavBar.AppTheme">
         <item name="colorPrimaryDark">?attr/colorSurface</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:navigationBarColor">@color/Transparent</item>
         <item name="colorPrimary">@color/ortix_primary</item>
         <item name="colorOnPrimary">@color/ortix_onPrimary</item>
         <item name="alternateFabTint">@color/ortix_onPrimaryContainer</item>

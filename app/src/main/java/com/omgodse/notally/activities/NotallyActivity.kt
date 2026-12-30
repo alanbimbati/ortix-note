@@ -2,6 +2,7 @@ package com.omgodse.notally.activities
 
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputFilter
@@ -338,7 +339,9 @@ abstract class NotallyActivity(private val type: Type) : AppCompatActivity() {
         }
         // Il tasto c'è solo se il telefono riconosce la voce senza rete.
         Dictation.ifAvailable(this) {
-            menu.add(R.string.dictate, R.drawable.mic) { Dictation.start(this, ::dictated) }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                menu.add(R.string.dictate, R.drawable.mic) { Dictation.start(this, ::dictated) }
+            }
         }
         addToMenu(menu)
 
