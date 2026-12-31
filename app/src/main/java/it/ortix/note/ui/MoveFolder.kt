@@ -8,6 +8,7 @@ import android.text.format.Formatter
 import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.Toast
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -97,7 +98,7 @@ class MoveFolder : AppCompatActivity() {
         if (proposed != null) {
             // Se Ortix indica la cartella già in uso non c'è niente da proporre.
             if (proposed.assegnata) { if (!short(proposed.percorso!!).equals(from, true)) text(getString(R.string.move_ortix_folder, short(proposed.percorso!!))) }
-            else button(R.string.move_ask_ortix) { centro.richiediCartella(this) }
+            else button(R.string.move_ask_ortix) { asked(centro.richiediCartella(this)) }
         }
         val pending = prefs.getString(DESTINATION, null)
         if (pending != null) {
@@ -112,7 +113,7 @@ class MoveFolder : AppCompatActivity() {
         }
     }
 
-    private fun short(path: String) = path.removePrefix("/storage/emulated/0/").substringAfter(':')
+    private fun short(path: String) = path.replace(Regex("^/storage/emulated/\\d+/"), "").substringAfter(':')
 
     private class Preview(
         val from: AlberoDocumenti, val to: AlberoDocumenti, val plan: Trasloco.Piano, val free: Long?
@@ -234,12 +235,16 @@ class MoveFolder : AppCompatActivity() {
         val path = p.to.percorso
         if (ortix != null && path != null && !path.equals(ortix?.percorso, true)) {
             text(getString(R.string.move_tell_ortix))
-            button(R.string.move_update_ortix) { centro.richiediCartella(this, path) }
+            button(R.string.move_update_ortix) { asked(centro.richiediCartella(this, path)) }
         } else if (ortix != null) {
             text(getString(R.string.move_ortix_knows))
-            button(R.string.move_share) { centro.richiediCondivisione(this) }
+            button(R.string.move_share) { asked(centro.richiediCondivisione(this)) }
         }
         button(R.string.move_close) { finish() }
+    }
+
+    private fun asked(sent: Boolean) {
+        if (!sent) Toast.makeText(this, R.string.ortix_failed, Toast.LENGTH_LONG).show()
     }
 
     private fun forget() {

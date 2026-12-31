@@ -332,12 +332,22 @@ class Engine(private val index: Index, private val clock: () -> Long = System::c
 
         // Stesso contenuto con un altro nome: è stata rinominata o spostata.
         val byText = gone.groupByTo(HashMap()) { it.raw }
+        // Note rimaste solo nell'app che nella cartella ci sono già, identiche: si adotta il file invece di farne un doppione.
+        val unwritten = known.filter { it.path == null && !it.writing && !it.purge && it.problem == Problem.NONE && !it.pending.isNullOrBlank() }
+            .groupByTo(HashMap()) { it.pending!! }
         index.batch { for ((_, rec) in fresh) {
             val old = if (rec.problem == Problem.NONE && rec.raw.isNotBlank()) byText[rec.raw]?.removeFirstOrNull() else null
             if (old != null) {
                 gone -= old
                 index.put(old.copy(path = rec.path, target = old.target?.takeIf { it != rec.path && old.dirty }, size = rec.size, modified = rec.modified))
                 changed += old.id
+                continue
+            }
+            val same = unwritten[rec.raw]?.firstOrNull { Names.inTrash(it.place) == Names.inTrash(rec.path!!) }
+            if (same != null) {
+                unwritten[rec.raw]!!.remove(same)
+                index.put(same.copy(path = rec.path, raw = rec.raw, pending = null, target = null, size = rec.size, modified = rec.modified))
+                changed += same.id
             } else changed += index.put(rec)
         } }
 

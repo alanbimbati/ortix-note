@@ -85,7 +85,20 @@ object Repo {
 
     suspend fun scan(acceptMissing: Boolean = false) = withContext(Dispatchers.IO) {
         attempt { engine.scan(acceptMissing).also { missing = it.missing; gone = false; announce(it.changed) } }
+        if (gone && renew()) attempt { engine.scan(acceptMissing).also { missing = it.missing; gone = false; announce(it.changed) } }
         refresh()
+    }
+
+    /**
+     * L'accesso alla cartella di Ortix va rinnovato chiedendo lo stato: si perde con un riavvio o quando Ortix
+     * riassegna la cartella. Vero solo se Ortix ridà proprio la cartella in uso.
+     */
+    private fun renew(): Boolean {
+        val f = saf?.takeIf { it.ortix } ?: return false
+        return runCatching {
+            val centro = it.ortix.centro.CentroOrtix(app)
+            centro.contratto() > 0 && centro.stato().let { s -> s.uri == f.tree && centro.accesso(s)?.uri == f.tree }
+        }.getOrDefault(false)
     }
 
     /** Un guasto della cartella non è mai un guasto dell'app: le modifiche aspettano nell'indice. */
@@ -173,6 +186,17 @@ object Repo {
     }
 
     fun allowWrites() = io.launch { engine.allowWrites(); scan() }
+
+    /**
+     * Porta le note rimaste solo nell'app nella cartella [uri], senza toccare i file che ci sono già. Ogni file
+     * scritto viene riletto. Restituisce quante note non sono ancora arrivate, o null se la cartella non va.
+     */
+    suspend fun moveIn(uri: Uri): Int? = withContext(Dispatchers.IO) {
+        val here = index.all().any { !it.purge && it.path == null }
+        if (!choose(uri)) return@withContext null
+        if (here) { engine.allowWrites(); scan() }
+        index.all().count { it.dirty }
+    }
     fun settleMissing(rewrite: Boolean) = io.launch { if (rewrite) { attempt { engine.rewriteMissing() }; scan() } else scan(true) }
 
     /** Per aprire con un'altra app un file che qui non si può mostrare. */
@@ -190,6 +214,7 @@ object Repo {
     val syncthing = MutableLiveData<Pair<Signals, StView>>()
     val hasKey get() = key.saved
     val folderPath get() = saf?.path
+    val folderUri get() = saf?.tree
 
     suspend fun checkSyncthing() = withContext(Dispatchers.IO) {
         val link = key.load()

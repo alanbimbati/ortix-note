@@ -264,4 +264,37 @@
     <string name="move_update_ortix">Conferma la cartella in Ortix</string>
     <string name="move_share">Condividi da Ortix</string>
     <string name="move_close">Chiudi</string>
+    <string name="ortix_section">Sincronizzazione</string>
+    <string name="ortix_no_folder">Nessuna cartella</string>
+    <string name="ortix_not_linked">Non collegata</string>
+    <string name="ortix_not_shared">Non condivisa</string>
+    <string name="ortix_waiting">Condivisa · in attesa</string>
+    <string name="ortix_syncing">Sincronizzazione in corso</string>
+    <string name="ortix_updated">✓ Sincronizzata</string>
+    <string name="ortix_off">Sincronizzazione spenta</string>
+    <string name="ortix_pending">Sincronizzazione in attesa</string>
+    <string name="ortix_error">Problema con la sincronizzazione</string>
+    <string name="ortix_ignored">Esclusa dalla sincronizzazione</string>
+    <string name="ortix_unknown">Stato non disponibile</string>
+    <string name="ortix_device_updated">allineato adesso</string>
+    <string name="ortix_device_connected">collegato, non ancora allineato</string>
+    <string name="ortix_device_away">non collegato</string>
+    <string name="ortix_not_backup">Non è una copia di sicurezza: quello che elimini qui sparisce anche di là.</string>
+    <string name="ortix_missing">Per tenere questi dati uguali sui tuoi dispositivi serve l\'app Ortix.</string>
+    <string name="ortix_no_answer">Ortix non risponde. Aprilo una volta e torna qui; se non basta, aggiornalo.</string>
+    <string name="ortix_failed">Non sono riuscito ad aprire Ortix. Aprilo e riprova.</string>
+    <string name="ortix_share">Condividi</string>
+    <string name="ortix_revoke">Smetti di condividere</string>
+    <string name="ortix_tell">Usa in Ortix la cartella di Note</string>
+    <string name="ortix_other_folder">Ortix tiene per Note un\'altra cartella: %1$s</string>
+    <string name="ortix_folder_label">Cartella di Ortix</string>
+    <plurals name="ortix_conflicts">
+        <item quantity="one">%1$d conflitto</item>
+        <item quantity="other">%1$d conflitti</item>
+    </plurals>
+    <string name="default_title">Tenere le note in Ortix/Note?</string>
+    <string name="default_text">Le note diventano file nella cartella Ortix/Note del telefono, che da Ortix si può condividere con un altro dispositivo o con un’altra persona. Quelle che hai già vengono copiate lì e rilette. La conferma si dà in Ortix.</string>
+    <string name="default_later">Non ora</string>
+    <string name="default_done">Le note sono nella cartella di Ortix. Puoi condividerla con un altro dispositivo.</string>
+    <string name="default_close">Chiudi</string>
 </resources>

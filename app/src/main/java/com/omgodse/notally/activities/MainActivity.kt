@@ -1,5 +1,6 @@
 package com.omgodse.notally.activities
 
+import it.ortix.note.ui.DefaultFolder
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -61,6 +62,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp(configuration)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        DefaultFolder.check(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

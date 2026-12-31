@@ -2,6 +2,7 @@ package it.ortix.centro
 
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
 import android.os.StatFs
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
@@ -25,7 +26,9 @@ class AlberoDocumenti(context: Context, val tree: Uri) : Trasloco.Albero {
     /** Il percorso vero, quando la cartella sta nella memoria del telefono o in una scheda SD. */
     val percorso: String? = if (tree.authority != "com.android.externalstorage.documents") null else {
         val volume = root.substringBefore(':')
-        val base = if (volume == "primary") "/storage/emulated/0" else "/storage/$volume"
+        // La memoria interna di chi usa l'app: con un secondo utente non è /storage/emulated/0.
+        @Suppress("DEPRECATION")
+        val base = if (volume == "primary") Environment.getExternalStorageDirectory().path else "/storage/$volume"
         "$base/${root.substringAfter(':', "")}".trimEnd('/')
     }
 

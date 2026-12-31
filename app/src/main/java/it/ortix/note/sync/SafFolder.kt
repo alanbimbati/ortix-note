@@ -2,6 +2,8 @@ package it.ortix.note.sync
 
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
+import com.omgodse.notally.R
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import it.ortix.note.core.Entry
@@ -16,7 +18,12 @@ import java.nio.ByteBuffer
 
 /** La cartella scelta dall'utente, attraverso lo Storage Access Framework. */
 class SafFolder(context: Context, val tree: Uri) : NoteFolder {
+    private companion object {
+        const val ORTIX_DOCUMENTS = "it.ortix.file.cartelle"
+    }
+
     private val resolver = context.contentResolver
+    private val ortixLabel = context.getString(R.string.ortix_folder_label)
     private val rootId = DocumentsContract.getTreeDocumentId(tree)
     private val ids = java.util.concurrent.ConcurrentHashMap<String, String>()
 
@@ -136,12 +143,24 @@ class SafFolder(context: Context, val tree: Uri) : NoteFolder {
                 val step = Names.stem(name) + " " + System.nanoTime().toString(36) + Names.EXT
                 u = DocumentsContract.renameDocument(resolver, u, step) ?: throw WriteFailed("Impossibile rinominare $from")
             }
-            u = DocumentsContract.moveDocument(resolver, u, uri(if (dir.isEmpty()) rootId else find(dir)!!.id), uri(target)) ?: throw WriteFailed("Impossibile spostare $from")
+            u = if (tree.authority == ORTIX_DOCUMENTS) copyThenDelete(u, uri(target), from)
+            else DocumentsContract.moveDocument(resolver, u, uri(if (dir.isEmpty()) rootId else find(dir)!!.id), uri(target)) ?: throw WriteFailed("Impossibile spostare $from")
             dir = goal
         }
         if (nameOf(u) != name) u = DocumentsContract.renameDocument(resolver, u, name) ?: u
         ids.remove(from)
         Names.join(dir, nameOf(u)).also { ids[it] = DocumentsContract.getDocumentId(u) }
+    }
+
+    /** Le cartelle di Ortix non sanno spostare: si copia, si rilegge e solo allora si toglie l'originale. */
+    private fun copyThenDelete(source: Uri, parent: Uri, from: String): Uri {
+        val bytes = resolver.openInputStream(source)?.use { it.readBytes() } ?: throw WriteFailed("Impossibile leggere $from")
+        val copy = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", nameOf(source))
+            ?: throw WriteFailed("Impossibile spostare $from")
+        write(copy, bytes)
+        if (resolver.openInputStream(copy)?.use { it.readBytes() }?.contentEquals(bytes) != true) throw WriteFailed("Copia non riuscita: $from")
+        DocumentsContract.deleteDocument(resolver, source)
+        return copy
     }
 
     override fun delete(path: String) = guarded {
@@ -157,9 +176,12 @@ class SafFolder(context: Context, val tree: Uri) : NoteFolder {
     /** Il percorso vero, quando la cartella sta nella memoria del telefono o in una scheda SD. */
     val path: String? = if (tree.authority != "com.android.externalstorage.documents") null else "${top()}/${rootId.substringAfter(':', "")}".trimEnd('/')
 
-    private fun top() = rootId.substringBefore(':').let { if (it == "primary") "/storage/emulated/0" else "/storage/$it" }
+    @Suppress("DEPRECATION")
+    private fun top() = rootId.substringBefore(':').let { if (it == "primary") Environment.getExternalStorageDirectory().path else "/storage/$it" }
 
-    val label: String get() = rootId.substringAfter(':').ifEmpty { rootId }
+    val ortix: Boolean get() = tree.authority == ORTIX_DOCUMENTS
+
+    val label: String get() = if (tree.authority == ORTIX_DOCUMENTS) ortixLabel else rootId.substringAfter(':').ifEmpty { rootId }
 
     /** Le cartelle superiori sono fuori dal permesso: si guarda solo se il segnale esiste, quando Android lo dice. */
     fun signals(): Signals = guarded {

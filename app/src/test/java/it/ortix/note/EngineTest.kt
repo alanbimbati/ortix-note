@@ -11,6 +11,24 @@ class EngineTest {
 
     private fun note(title: String, text: String) = b.engine.create(Edit(title = title, text = text), false).also { b.engine.push(it) }
 
+    /** Aggiornamento con note rimaste solo nell'app, verso una cartella che ne ha già: niente perso, niente doppio. */
+    @Test fun notesOnlyInTheAppMoveInWithoutDuplicates() {
+        b.engine.folder = null
+        val same = b.engine.create(Edit(title = "Uguale", text = "gia la"), false)
+        val mine = b.engine.create(Edit(title = "Mia", text = "solo qui"), false)
+        val clash = b.engine.create(Edit(title = "Nome", text = "il mio"), false)
+        b.outside("Uguale.md", b.index.get(same)!!.text)
+        b.outside("Nome.md", "il loro")
+        b.engine.use(b.disk, true); b.engine.scan(); b.engine.allowWrites(); b.engine.scan()
+        assertEquals(3, b.files().count { it != "Nome.md" })
+        assertEquals("il loro", b.text("Nome.md"))
+        assertEquals("Uguale.md", b.index.get(same)!!.path)
+        assertEquals("Mia.md", b.index.get(mine)!!.path)
+        assertTrue(b.text(b.index.get(clash)!!.path!!).contains("il mio"))
+        assertEquals(4, b.index.all().size)
+        assertTrue(b.index.all().none { it.dirty })
+    }
+
     @Test fun createEditRestart() {
         val id = note("Idee", "uno")
         assertEquals(listOf("Idee.md"), b.files())

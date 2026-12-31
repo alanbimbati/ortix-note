@@ -71,7 +71,9 @@ class FolderPicker(private val fragment: Fragment) {
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 if (proposed != null && !proposed.assegnata) {
-                    setNeutralButton(R.string.move_ask_ortix) { _, _ -> centro.richiediCartella(fragment.requireActivity()) }
+                    setNeutralButton(R.string.move_ask_ortix) { _, _ ->
+                        if (!centro.richiediCartella(fragment.requireActivity(), DefaultFolder.path())) Toast.makeText(fragment.requireContext(), R.string.ortix_failed, Toast.LENGTH_LONG).show()
+                    }
                 }
             }
             .show()
@@ -120,6 +122,7 @@ private fun ortixApp(c: Context): Intent? = c.packageManager.getLaunchIntentForP
 /** Cartella e Syncthing nelle impostazioni: stato, che cosa significa davvero, come arrivarci. */
 class FolderSection(private val fragment: Fragment) {
     private val picker = FolderPicker(fragment)
+    private val ortixSection = OrtixSection(fragment)
     private var keyField: ((String?) -> Unit)? = null
     private val export = fragment.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) fragment.lifecycleScope.launch { keyField?.invoke(Repo.keyFromExport(uri)) }
@@ -135,14 +138,13 @@ class FolderSection(private val fragment: Fragment) {
                 s.folder == null -> c.getString(R.string.no_folder)
                 s.gone -> c.getString(R.string.folder_gone, s.folder)
                 s.readOnly -> c.getString(R.string.folder_read_only, s.folder)
-                else -> s.folder
+                else -> ortixSection.assignedLabel ?: s.folder
             }
             a.CopyPath.isVisible = s.folder != null && Repo.folderPath != null
             a.Check.isVisible = s.folder != null
             b.Move.isVisible = s.folder != null && !s.gone
         }
         b.Move.setOnClickListener { fragment.startActivity(Intent(c, MoveFolder::class.java)) }
-        b.OpenOrtix.setOnClickListener { ortixApp(c)?.let { runCatching { fragment.startActivity(it) } } }
         b.OpenApp.setOnClickListener { syncthingApp(c)?.let { runCatching { fragment.startActivity(it) } } }
         a.CopyPath.setOnClickListener {
             c.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("", Repo.folderPath))
@@ -156,6 +158,12 @@ class FolderSection(private val fragment: Fragment) {
                 .setPositiveButton(R.string.st_forget) { _, _ -> fragment.lifecycleScope.launch { Repo.forgetSyncthing() } }
                 .setNegativeButton(R.string.cancel, null).show()
         }
+        ortixSection.onRead = {
+            external(b)
+            val s = Repo.status.value
+            if (s?.folder != null && !s.gone && !s.readOnly) ortixSection.assignedLabel?.let { b.FolderValue.text = it }
+        }
+        ortixSection.bind(b)
         Repo.syncthing.observe(owner) { (signals, view) -> show(b, a, signals, view) }
         // Con la chiave lo stato si segue finché la schermata è aperta; senza, si guarda all'ingresso e al ritorno.
         owner.lifecycleScope.launchWhenResumed { do { Repo.checkSyncthing(); delay(10_000) } while (isActive) }
@@ -179,12 +187,18 @@ class FolderSection(private val fragment: Fragment) {
             if (guide.isNotEmpty()) lines += guide
         } else lines += c.getString(R.string.st_no_folder)
         b.StateText.text = lines.joinToString("\n\n")
-        b.OpenOrtix.isVisible = ortix
+        external(b)
         b.OpenApp.isVisible = app != null
         // La chiave si chiede in vista solo quando c'è un problema da risolvere; altrimenti è una scelta rara.
         b.EnterKey.isVisible = folder && v.trouble != null
         a.AddKey.isVisible = folder && !hasKey && v.trouble == null
         a.ForgetKey.isVisible = hasKey
+    }
+
+    /** Il riquadro del Syncthing esterno si mostra solo a chi lo usa: chiave, app, o un segnale senza risposta di Ortix. */
+    private fun external(b: SectionFolderBinding) {
+        val marker = Repo.syncthing.value?.second?.marker == true
+        b.External.isVisible = Repo.hasKey || syncthingApp(c) != null || (marker && !ortixSection.answers)
     }
 
     private fun askKey() {

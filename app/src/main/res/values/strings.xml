@@ -262,4 +262,37 @@
     <string name="move_update_ortix">Confirm the folder in Ortix</string>
     <string name="move_share">Share from Ortix</string>
     <string name="move_close">Close</string>
+    <string name="ortix_section">Sync</string>
+    <string name="ortix_no_folder">No folder</string>
+    <string name="ortix_not_linked">Not linked</string>
+    <string name="ortix_not_shared">Not shared</string>
+    <string name="ortix_waiting">Shared · waiting</string>
+    <string name="ortix_syncing">Syncing</string>
+    <string name="ortix_updated">✓ Synced</string>
+    <string name="ortix_off">Sync is off</string>
+    <string name="ortix_pending">Sync is waiting</string>
+    <string name="ortix_error">Sync problem</string>
+    <string name="ortix_ignored">Excluded from sync</string>
+    <string name="ortix_unknown">Status not available</string>
+    <string name="ortix_device_updated">up to date now</string>
+    <string name="ortix_device_connected">connected, not up to date yet</string>
+    <string name="ortix_device_away">not connected</string>
+    <string name="ortix_not_backup">This is not a backup: what you delete here disappears there too.</string>
+    <string name="ortix_missing">To keep this data the same on your devices you need the Ortix app.</string>
+    <string name="ortix_no_answer">Ortix is not answering. Open it once and come back; if that is not enough, update it.</string>
+    <string name="ortix_failed">Could not open Ortix. Open it and try again.</string>
+    <string name="ortix_share">Share</string>
+    <string name="ortix_revoke">Stop sharing</string>
+    <string name="ortix_tell">Use the Notes folder in Ortix</string>
+    <string name="ortix_other_folder">Ortix keeps a different folder for Notes: %1$s</string>
+    <string name="ortix_folder_label">Ortix folder</string>
+    <plurals name="ortix_conflicts">
+        <item quantity="one">%1$d conflict</item>
+        <item quantity="other">%1$d conflicts</item>
+    </plurals>
+    <string name="default_title">Keep your notes in Ortix/Note?</string>
+    <string name="default_text">Your notes become files in the Ortix/Note folder on the phone, which Ortix can share with another device or person. The ones you already have are copied there and checked. You confirm in Ortix.</string>
+    <string name="default_later">Not now</string>
+    <string name="default_done">Your notes are in the Ortix folder. You can share it with another device.</string>
+    <string name="default_close">Close</string>
 </resources>

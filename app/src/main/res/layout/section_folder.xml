@@ -42,6 +42,85 @@
         style="@style/PreferenceHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:text="@string/ortix_section" />
+
+    <TextView
+        android:id="@+id/OrtixTitle"
+        style="@style/Widget.AppCompat.TextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:textAppearance="?attr/textAppearanceBody1" />
+
+    <TextView
+        android:id="@+id/OrtixText"
+        style="@style/Widget.AppCompat.TextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textColor="?attr/colorControlNormal" />
+
+    <TextView
+        android:id="@+id/OrtixUse"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/move_ask_ortix"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/OrtixTell"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ortix_tell"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/OrtixShare"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ortix_share"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/OrtixRevoke"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ortix_revoke"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/OpenOrtix"
+        style="@style/Preference"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/st_open_ortix"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/External"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+    <TextView
+        style="@style/PreferenceHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:text="@string/syncthing" />
 
     <TextView
@@ -69,15 +148,6 @@
         android:textColor="?attr/colorControlNormal" />
 
     <TextView
-        android:id="@+id/OpenOrtix"
-        style="@style/Preference"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/st_open_ortix"
-        android:textColor="?attr/colorPrimary"
-        android:visibility="gone" />
-
-    <TextView
         android:id="@+id/OpenApp"
         style="@style/Preference"
         android:layout_width="match_parent"
@@ -94,5 +164,7 @@
         android:text="@string/st_enter_key"
         android:textColor="?attr/colorPrimary"
         android:visibility="gone" />
+
+    </LinearLayout>
 
 </LinearLayout>
